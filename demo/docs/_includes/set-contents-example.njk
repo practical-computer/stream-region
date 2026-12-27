@@ -3,7 +3,7 @@
     <section class="wa-stack example-block">
       {% include "example-section-header.njk" %}
       <section>
-        <stream-target>
+        <stream-region>
           <wa-card>
             <header slot="header">Currently watching</header>
             <section class="wa-stack">
@@ -11,7 +11,7 @@
             		<figure><img src="https://picsum.photos/200/300"></figure>
             	<?end>
 
-             <form action="/set-content-example" data-stream-target class="wa-stack wa-gap-s">
+             <form action="/set-content-example" data-stream-region class="wa-stack wa-gap-s">
                <label class="wa-stack wa-gap-0">
                  <p>What are you watching?</p>
                  <input name="name">
@@ -22,7 +22,7 @@
              </form>
             </section>
           </wa-card>
-        </stream-target>
+        </stream-region>
       </section>
     </section>
 
@@ -36,7 +36,7 @@
         <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
-<stream-target>
+<stream-region>
   <wa-card>
     <header slot="header">Currently watching</header>
     <section class="wa-stack">
@@ -44,7 +44,7 @@
     		<figure><img src="https://picsum.photos/200/300"></figure>
      	<?end>
 
-      <form action="/set-content-example" data-stream-target class="wa-stack wa-gap-s">
+      <form action="/set-content-example" data-stream-region class="wa-stack wa-gap-s">
         <label class="wa-stack wa-gap-0">
           <p>What are you watching?</p>
           <input name="name">
@@ -55,7 +55,7 @@
       </form>
     </section>
   </wa-card>
-</stream-target>
+</stream-region>
 ```
 {% endmarkdown %}
         </wa-tab-panel>

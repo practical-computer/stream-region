@@ -1,4 +1,4 @@
-export const tagName = `stream-target`
+export const tagName = `stream-region`
 
 class StreamTarget extends HTMLElement { }
 

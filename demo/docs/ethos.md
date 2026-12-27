@@ -55,14 +55,14 @@ With the `<?marker` directive, you can do *whatever* you need to. Prepend/append
 
 Rather than juggling selectors between the client & server, the client is the only thing that needs to know how to handle the streams.
 
-While `<template for>` can only apply to markers on the same parent, this is easily solvable, You can either send responses directly to a specific `data-stream-target`, or wrap your entire page in a `stream-target` and never have to think about it
+While `<template for>` can only apply to markers on the same parent, this is easily solvable, You can either send responses directly to a specific `data-stream-region`, or wrap your entire page in a `stream-region` and never have to think about it
 
 ## It's all via the `Navigation` API + Custom Elements
 
 Rather than adding event handlers across the app, we can now use the `Navigation` API to consistently handle streaming navigations. No matter what triggered the navigation, we can fetch a streamed response when:
-- There is a `sourceElement` with a `data-stream-target`.
-	- If there is no value, the `sourceElement` must have an ancestor `<stream-target>`
-	- If there is a value for the `data-stream-target`, it must point to a `<stream-target>` element by its `id`
+- There is a `sourceElement` with a `data-stream-region`.
+	- If there is no value, the `sourceElement` must have an ancestor `<stream-region>`
+	- If there is a value for the `data-stream-region`, it must point to a `<stream-region>` element by its `id`
 	- *If its a programmatic request, `info.streamTarget` is checked instead.*
 - The navigation `canIntercept`
 - The `navigationType` is `push`, since you can only move forward in a stream.

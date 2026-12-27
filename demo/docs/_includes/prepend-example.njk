@@ -3,7 +3,7 @@
     <section class="wa-stack example-block">
       {% include "example-section-header.njk" %}
       <section>
-        <stream-target>
+        <stream-region>
           <section class="wa-stack">
             <ul class="favorite-movies">
              	<?marker name="favorite-movies-prepend">
@@ -11,7 +11,7 @@
             	<li>Project Hail Mary</li>
             </ul>
 
-            <form action="/prepend-example" method="post" data-stream-target class="wa-stack wa-gap-s">
+            <form action="/prepend-example" method="post" data-stream-region class="wa-stack wa-gap-s">
               <label class="wa-stack wa-gap-0">
                 <p>Last movie you saw</p>
                 <input name="name">
@@ -21,7 +21,7 @@
               </section>
             </form>
           </section>
-        </stream-target>
+        </stream-region>
       </section>
     </section>
 
@@ -36,7 +36,7 @@
 {% markdown %}
 ```html {.example}
 <section>
-  <stream-target>
+  <stream-region>
     <section class="wa-stack">
       <ul class="favorite-movies">
        	<?marker name="favorite-movies-prepend">
@@ -44,7 +44,7 @@
        	<li>Project Hail Mary</li>
       </ul>
 
-      <form action="/prepend-example" method="post" data-stream-target class="wa-stack wa-gap-s">
+      <form action="/prepend-example" method="post" data-stream-region class="wa-stack wa-gap-s">
         <label class="wa-stack wa-gap-0">
           <p>Last movie you saw</p>
           <input name="name">
@@ -54,7 +54,7 @@
         </section>
       </form>
     </section>
-  </stream-target>
+  </stream-region>
 </section>
 ```
 {% endmarkdown %}

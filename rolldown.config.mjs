@@ -4,7 +4,7 @@ export default defineConfig([
   {
     input: {
       "index": "src/index.js",
-      "stream-target": "src/stream-target.js",
+      "stream-region": "src/stream-region.js",
       "navigation-api-event-handler": "src/navigation-api-event-handler.js",
     }
   }
