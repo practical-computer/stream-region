@@ -51,6 +51,27 @@
         <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
+<section>
+  <p>The Standard Form</p>
+
+  <!-- Regular form -->
+  <form action="/example-1" method="post" class="wa-stack wa-gap-s">
+    <label class="wa-stack wa-gap-0">
+      <p>Enter your name</p>
+      <input name="name">
+    </label>
+    <section>
+      <button type="submit">Regular Submit</button>
+    </section>
+  </form>
+
+  <!-- Regular link -->
+  <p><a href="/example-1?example=param">Regular link</a></p>
+</section>
+```
+
+```html {.example}
+<!-- If you want to stream HTML from a request, wrap the <?marker in a stream-target and tag the form/link as a `data-stream-target` -->
 <stream-target>
   <?marker name="example-1">
 
@@ -63,18 +84,6 @@
 
   <!-- Link that streams a response -->
   <p><a href="/example-1?example=param">Load from a link</a></p>
-
-  <wa-divider></wa-divider>
-
-  <!-- Regular form -->
-  <form action="/example-1" method="post">
-    <label>Fallback name</label>
-    <input name="name">
-    <button type="submit">Stream in a response</button>
-  </form>
-
-  <!-- Regular link -->
-  <p><a href="/example-1?example=param">Regular link</a></p>
 </stream-target>
 ```
 {% endmarkdown %}

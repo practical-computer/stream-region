@@ -1,15 +1,21 @@
 ---
 layout: docs
-title: "Cram before the test"
+title: "Prerequisites"
 eleventyNavigation:
-  key: "Crash Course"
-  parent: "Examples"
+  key: "Prerequisites"
   order: 1
 ---
 
 Before digging into the examples, it’s best to get a working understanding of how the following APIs work:
 - Declarative Partial Updates
 - The `Navigation` API
+
+Do a very basic tutorial of:
+1. The marker directive markup
+2. Writing HTML to a page using the `Stream` APIs
+3. A `fetch` example
+4. A stub of the Navigation API
+
 
 ## Recommended reading list (in order)
 

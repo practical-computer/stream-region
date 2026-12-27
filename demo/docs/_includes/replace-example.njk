@@ -23,29 +23,29 @@
 
         <wa-tab-panel name="browser" active>
     {% markdown %}
-    ```html {.example}
-    <stream-target>
-      <?start name="note-1234-wrapper">
-        <section id="note-1234" class="note">
-          <p>Here is my note</p>
-          <a href="/replace-example?some=parameter" data-stream-target>Edit Note</a>
-        </section>
-      <?end>
-    </stream-target>
-    ```
+```html {.example}
+<stream-target>
+  <?start name="note-1234-wrapper">
+    <section id="note-1234" class="note">
+      <p>Here is my note</p>
+      <a href="/replace-example?some=parameter" data-stream-target>Edit Note</a>
+    </section>
+  <?end>
+</stream-target>
+```
     {% endmarkdown %}
         </wa-tab-panel>
 
         <wa-tab-panel name="streamed-response">
     {% markdown %}
-    ```html{.example}
-    <template for="note-1234-wrapper">
-      <wa-card>
-        <header slot="header">This was streamed in from a server</header>
-        <!-- -->
-      </wa-card>
-    </template>
-    ```
+```html{.example}
+<template for="note-1234-wrapper">
+  <wa-card>
+    <header slot="header">This was streamed in from a server</header>
+    <!-- -->
+  </wa-card>
+</template>
+```
     {% endmarkdown %}
 
         </wa-tab-panel>

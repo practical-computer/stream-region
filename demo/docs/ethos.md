@@ -1,30 +1,10 @@
 ---
 layout: docs
-title: "Ethos"
+title: "Motivation"
 eleventyNavigation:
-  key: "Ethos"
+  key: "Motivation"
   order: 5
 ---
-
-## A simple networking primitive
-
-After working with:
-* [RJS](https://github.com/rails/prototype-rails)
-* [UJS/Mrujs](https://mrujs.netlify.app)
-* [Turbo/Stimulus/Hotwire](https://hotwired.dev)
-* [CableCar/CableReady](https://cableready.stimulusreflex.com)
-
-And keeping tabs on:
-* [ReActionView](https://reactionview.dev)
-* [htmx and related hypermedia projects](https://htmx.org/essays/alternatives/)
-* [Inertia](https://laravel.com/inertia)
-* *and many others*
-
-I am of the mindset that what actually needs to be solved here is having a simple networking primitive.
-
-UJS and the like favor progressive enhancement, but are very top-down from the server. ReActionView, Hotwire, and Inertia add their own communication protocols and introduce morphing (which is a point of failure). `htmx` and other hypermedia projects try to expand the scope of the browser's navigation entrypoints past where the standard is.
-
-And all of these libraries bring along code that *they* need, but you might not.
 
 ### Everything else can be solved by others, better
 
@@ -46,16 +26,7 @@ Dynamically updating a page & refreshing a page’s state should be as straightf
 
 > Keep appending to a target, let the browser take it from here
 
-Plus, you can always write your own Custom Elements for `streamed-response` if you disagree.
-### Streamed responses always append
-
-With the `<?marker` directive, you can do *whatever* you need to. Prepend/append/replace/set content; it’s all possible with standard HTML, as shown in the examples. All you need to do is stream that content into the document and the browser takes care of the rest.
-
-### The server just sends content to the client
-
-Rather than juggling selectors between the client & server, the client is the only thing that needs to know how to handle the streams.
-
-While `<template for>` can only apply to markers on the same parent, this is easily solvable, You can either send responses directly to a specific `data-stream-target`, or wrap your entire page in a `stream-target` and never have to think about it
+Plus, you can always write your own Custom Elements for `<stream-target>` if you disagree.
 
 ## It's all via the `Navigation` API + Custom Elements
 

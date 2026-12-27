@@ -1,0 +1,17 @@
+---
+layout: docs
+title: "Error Responses"
+eleventyNavigation:
+  key: "Error Responses"
+  parent: "Server setup"
+  order: 3
+---
+
+{% markdown %}
+
+## Make sure you setup error responses
+
+Since Streamed Responses simply append the content that the server provides, it is essential that the server has at least a *baseline* repsonse for common errors like 404s or 5xx errors.
+{% endmarkdown %}
+
+{% include "error-example.njk" %}
