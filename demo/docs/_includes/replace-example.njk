@@ -3,14 +3,14 @@
     <section class="wa-stack example-block">
       {% include "example-section-header.njk" %}
       <section>
-        <stream-target>
+        <stream-region>
           <?start name="note-1234-wrapper">
             <section id="note-1234" class="note">
               <p>Here is my note</p>
-              <a href="/replace-example?some=parameter" data-stream-target>Edit Note</a>
+              <a href="/replace-example?some=parameter" data-stream-region>Edit Note</a>
             </section>
           <?end>
-        </stream-target>
+        </stream-region>
       </section>
     </section>
 
@@ -24,14 +24,14 @@
         <wa-tab-panel name="browser" active>
     {% markdown %}
     ```html {.example}
-    <stream-target>
+    <stream-region>
       <?start name="note-1234-wrapper">
         <section id="note-1234" class="note">
           <p>Here is my note</p>
-          <a href="/replace-example?some=parameter" data-stream-target>Edit Note</a>
+          <a href="/replace-example?some=parameter" data-stream-region>Edit Note</a>
         </section>
       <?end>
-    </stream-target>
+    </stream-region>
     ```
     {% endmarkdown %}
         </wa-tab-panel>

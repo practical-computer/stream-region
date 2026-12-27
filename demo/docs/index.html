@@ -26,19 +26,19 @@ eleventyNavigation:
 
 ## Familiar Pattern
 
-Similar to modern `form` elements, the `stream-target` can be an ancestor, or decoupled from the triggering element:
+Similar to modern `form` elements, the `stream-region` can be an ancestor, or decoupled from the triggering element:
 
 ```html {.example}
-<stream-target id="my-custom-id">
+<stream-region id="my-custom-id">
 	<!-- Form that streams a response -->
-	<form action="/example" data-stream-target>...</form>
+	<form action="/example" data-stream-region>...</form>
 
 	<!-- Regular form -->
 	<form action="/example">...</form>
-</stream-target>
+</stream-region>
 
 
-<a href="/example" data-stream-target="my-custom-id">...</a>
+<a href="/example" data-stream-region="my-custom-id">...</a>
 ```
 
 ## Programmatic support
@@ -51,7 +51,7 @@ navigation.navigate("/example", { info: { streamTarget: "my-custom-id" }})
 
 ## A single event handler
 
-Event handlers on the `Navigation API` wait for `navigate` events sourced from these designated elements or programmatic calls, then make a `fetch` request for a streamed response. The response is appended to the `<stream-target>`:
+Event handlers on the `Navigation API` wait for `navigate` events sourced from these designated elements or programmatic calls, then make a `fetch` request for a streamed response. The response is appended to the `<stream-region>`:
 
 ```js {.example}
 navigation.addEventListener("navigate", (event) => {

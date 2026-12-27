@@ -33,7 +33,7 @@ And added to the page when developing
       <?marker name="new-favorite-movie-target">
     </ul>
 
-    <form action="/add-movie" method="post" data-stream-target>
+    <form action="/add-movie" method="post" data-stream-region>
       <label>
         The last movie you saw: <input name="name">
       </label>
@@ -47,7 +47,7 @@ And added to the page when developing
     <li>Wildwood</li>
     <?marker name="new-favorite-movie-target">
   </template>
-</stream-target>
+</stream-region>
 ```
 
 The streamed response can be iterated on until it’s good to go, all by reloading the page without needing to re-submit the form.

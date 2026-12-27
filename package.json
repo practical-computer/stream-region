@@ -1,5 +1,5 @@
 {
-  "name": "@practical-computer/streamed-response",
+  "name": "@practical-computer/stream-region",
   "version": "0.1.0",
   "description": "A networking primitive for web apps, using Declarative Partial Updates",
   "main": "index.js",
@@ -28,7 +28,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/practical-computer/streamed-response"
+    "url": "https://github.com/practical-computer/stream-region"
   },
   "optionalDependencies": {
     "html-setters-polyfill": "^0.1.1",

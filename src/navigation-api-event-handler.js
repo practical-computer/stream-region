@@ -1,5 +1,5 @@
 import { MIMEType } from "."
-import { tagName } from "./stream-target"
+import { tagName } from "./stream-region"
 
 
 function isStreamTargetElement(element) {

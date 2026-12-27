@@ -3,13 +3,13 @@
     <section class="wa-stack example-block">
       {% include "example-section-header.njk" %}
       <section>
-        <stream-target>
+        <stream-region>
           <section class="wa-stack">
             <?marker name="example-1">
 
-            <p><a href="/example-1?example=param" data-stream-target>Load from a link</a></p>
+            <p><a href="/example-1?example=param" data-stream-region>Load from a link</a></p>
           </section>
-        </stream-target>
+        </stream-region>
       </section>
     </section>
 
@@ -23,13 +23,13 @@
         <wa-tab-panel name="browser" active>
 {% markdown %}
 ```html {.example}
-<stream-target>
+<stream-region>
   <section class="wa-stack">
     <?marker name="example-1">
 
     <p><a href="/example-1?example=param">Load from a link</a></p>
   </section>
-</stream-target>
+</stream-region>
 ```
     {% endmarkdown %}
         </wa-tab-panel>
