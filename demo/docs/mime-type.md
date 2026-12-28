@@ -9,21 +9,21 @@ eleventyNavigation:
 All requests that want to accept a streamed response should use the following MIME Type:
 
 ```
-application/vnd.streamed-response+html
+application/vnd.stream-region.response+html
 ```
 
 
 **Requests** should set it as the value for the `Accepts`  header:
 
 ```
-Accepts: application/vnd.streamed-response+html
+Accepts: application/vnd.stream-region.response+html
 ```
 
 
 **Responses** should set it as the value for the `Content-Type` header:
 
 ```
-Content-Type: application/vnd.streamed-response+html
+Content-Type: application/vnd.stream-region.response+html
 ```
 
 

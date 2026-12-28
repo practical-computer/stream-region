@@ -1,1 +1,1 @@
-export const MIMEType = "application/vnd.streamed-response+html"
+export const MIMEType = "application/vnd.stream-region.response+html"
