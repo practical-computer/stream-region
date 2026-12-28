@@ -70,6 +70,6 @@ Rather than adding event handlers across the app, we can now use the `Navigation
 
 ### It's a standard `fetch` with an `Accepts` header
 
-The request is done as a native `fetch` request, setting the `Accepts` header to the custom MIME type, `application/vnd.streamed-response+html`. It does not include fallback `Accept` options for regular HTML requests to help avoid injecting full documents due to misconfiguration.
+The request is done as a native `fetch` request, setting the `Accepts` header to the custom MIME type, `application/vnd.stream-region.response+html`. It does not include fallback `Accept` options for regular HTML requests to help avoid injecting full documents due to misconfiguration.
 
 If the navigation has `formData`, the `fetch` uses the `POST` method. Otherwise, it's a `GET` request.

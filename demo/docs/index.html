@@ -60,7 +60,7 @@ navigation.addEventListener("navigate", (event) => {
 	event.intercept({
 		// ...
 		const response = await fetch(event.destination, {
-			headers: {"Accept": "application/vnd.streamed-response+html"},
+			headers: {"Accept": "application/vnd.stream-region.response+html"},
 			body: event.formData
 		})
 
