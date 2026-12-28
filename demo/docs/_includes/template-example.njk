@@ -1,35 +1,32 @@
-<wa-card class="code-example-with-demo">
-  <section class="wa-flank wa-align-items-start container">
-    <section class="wa-stack example-block">
-      {% include "example-section-header.njk" %}
-      <section>
-        <div>
-          <?marker name="placeholder">
-        </div>
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
 
-        ...
-
-        <template for="placeholder">
-          Here is some <em>HTML content</em>!
-        </template>
-      </section>
-    </section>
-
-    <section class="code-block wa-stack">
-      {% include "code-section-header.njk" %}
-{% markdown %}
-```html {.example}
+{% block example %}
+<section>
   <div>
     <?marker name="placeholder">
   </div>
 
-  ...
-
   <template for="placeholder">
     Here is some <em>HTML content</em>!
   </template>
-```
-{% endmarkdown %}
-    </section>
+</section>
+{% endblock %}
+
+{% block code %}
+{% call code_examples.highlighter("html") %}
+{% raw %}
+<script type="text/plain">
+  <section>
+    <div>
+      <?marker name="placeholder">
+    </div>
+
+    <template for="placeholder">
+      Here is some <em>HTML content</em>!
+    </template>
   </section>
-</wa-card>
+</script>
+{% endraw %}
+{% endcall %}
+{% endblock %}
