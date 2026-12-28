@@ -5,41 +5,23 @@ eleventyNavigation:
   order: 1
 ---
 
-{% markdown %}
-  Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
+Streamed responses are a **straightforward, standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
 
-  It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<?marker` processing instructions with content that is defined later:
-{% endmarkdown %}
+It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<?marker` processing instructions with content that is defined later:
 
-{% include "template-example.njk" %}
+{% renderFile "demo/docs/_includes/template-example.njk" %}
 
-{% markdown %}
+## Opt-in
 
-  ## Opt-in
+Standard links and forms can be designated to request streamed responses:
 
-  Standard links and forms can be designated to request streamed responses:
-{% endmarkdown %}
-
-{% include "basic-streaming-example.njk" %}
-
-{% markdown %}
+{% renderFile "demo/docs/_includes/basic-streaming-example.njk" %}
 
 ## Familiar Pattern
 
 Similar to modern `form` elements, the `stream-region` can be an ancestor, or decoupled from the triggering element:
 
-```html {.example}
-<stream-region id="my-custom-id">
-	<!-- Form that streams a response -->
-	<form action="/example" data-stream-region>...</form>
-
-	<!-- Regular form -->
-	<form action="/example">...</form>
-</stream-region>
-
-
-<a href="/example" data-stream-region="my-custom-id">...</a>
-```
+{% renderFile "demo/docs/_includes/stream-region-targeting-example.njk" %}
 
 ## Programmatic support
 
@@ -83,5 +65,3 @@ With this approach:
 - [Read the ethos](/ethos)
 - [See some examples](/examples)
 - [Review the Prior Art and References](/prior-art)
-
-{% endmarkdown %}
