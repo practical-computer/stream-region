@@ -1,3 +1,4 @@
+import { RenderPlugin } from "@11ty/eleventy";
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import markdownItAttrs from "markdown-it-attrs";
 import markdownIt from 'markdown-it';
@@ -33,6 +34,7 @@ export default async function (eleventyConfig) {
     await buildJS()
   });
 
+  eleventyConfig.addPlugin(RenderPlugin)
   eleventyConfig.addPlugin(eleventyNavigationPlugin)
 
   eleventyConfig.addWatchTarget("./src");
