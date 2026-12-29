@@ -1,36 +1,7 @@
-<wa-card class="code-example-with-demo">
-  <section class="wa-flank wa-align-items-start container">
-    <section class="wa-stack example-block">
-      {% include "example-section-header.njk" %}
-      <section>
-        <stream-region>
-          <section class="wa-stack">
-            <?marker name="example-1">
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
 
-            <form action="/example-1" method="get" data-stream-region class="wa-stack wa-gap-s">
-              <label class="wa-stack wa-gap-0">
-                <p>Search for something</p>
-                <input name="name">
-              </label>
-              <section>
-                <button type="submit">Stream in a response</button>
-              </section>
-            </form>
-          </section>
-        </stream-region>
-      </section>
-    </section>
-
-    <section class="code-block wa-stack">
-      {% include "code-section-header.njk" %}
-
-      <wa-tab-group>
-        <wa-tab panel="browser">Browser</wa-tab>
-        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
-
-        <wa-tab-panel name="browser" active>
-{% markdown %}
-```html {.example}
+{% block example %}
 <stream-region>
   <section class="wa-stack">
     <?marker name="example-1">
@@ -46,14 +17,39 @@
     </form>
   </section>
 </stream-region>
-```
-{% endmarkdown %}
-        </wa-tab-panel>
+{% endblock %}
 
-        <wa-tab-panel name="streamed-response">
-          {% include "basic-streaming-response.njk" %}
-        </wa-tab-panel>
-      </wa-tab-group>
-    </section>
-  </section>
-</wa-card>
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+  <wa-tab-panel name="browser" active>
+  {% call code_examples.highlighter("html") %}
+  {% raw %}
+  <script type="text/plain">
+    <stream-region>
+      <section class="wa-stack">
+        <?marker name="example-1">
+
+        <form action="/example-1" method="get" data-stream-region class="wa-stack wa-gap-s">
+          <label class="wa-stack wa-gap-0">
+            <p>Search for something</p>
+            <input name="name">
+          </label>
+          <section>
+            <button type="submit">Stream in a response</button>
+          </section>
+        </form>
+      </section>
+    </stream-region>
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+    {{ code_examples.basic_streaming_response() }}
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}

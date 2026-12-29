@@ -1,43 +1,39 @@
-<wa-card class="code-example-with-demo">
-  <section class="wa-flank wa-align-items-start container">
-    <section class="wa-stack example-block">
-      {% include "example-section-header.njk" %}
-      <section>
-        <stream-region>
-          <section class="wa-stack">
-            <?marker name="example-1">
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
 
-            <p><a href="/example-1?example=param" data-stream-region>Load from a link</a></p>
-          </section>
-        </stream-region>
-      </section>
-    </section>
-
-    <section class="code-block wa-stack">
-      {% include "code-section-header.njk" %}
-
-      <wa-tab-group>
-        <wa-tab panel="browser">Browser</wa-tab>
-        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
-
-        <wa-tab-panel name="browser" active>
-{% markdown %}
-```html {.example}
+{% block example %}
 <stream-region>
   <section class="wa-stack">
     <?marker name="example-1">
 
-    <p><a href="/example-1?example=param">Load from a link</a></p>
+    <p><a href="/example-1?example=param" data-stream-region>Load from a link</a></p>
   </section>
 </stream-region>
-```
-    {% endmarkdown %}
-        </wa-tab-panel>
+{% endblock %}
 
-        <wa-tab-panel name="streamed-response">
-          {% include "basic-streaming-response.njk" %}
-        </wa-tab-panel>
-      </wa-tab-group>
-    </section>
-  </section>
-</wa-card>
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+  <wa-tab-panel name="browser" active>
+  {% call code_examples.highlighter("html") %}
+  {% raw %}
+  <script type="text/plain">
+    <stream-region>
+      <section class="wa-stack">
+        <?marker name="example-1">
+
+        <p><a href="/example-1?example=param">Load from a link</a></p>
+      </section>
+    </stream-region>
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+    {{ code_examples.basic_streaming_response() }}
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}
