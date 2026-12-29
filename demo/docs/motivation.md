@@ -1,8 +1,8 @@
 ---
 layout: docs
-title: "Ethos"
+title: "Motivation"
 eleventyNavigation:
-  key: "Ethos"
+  key: "Motivation"
   order: 5
 ---
 
