@@ -1,0 +1,8 @@
+{% import "code-examples.njk" as code_examples %}
+{% call code_examples.highlighter("js") %}
+{% raw %}
+<script type="text/plain">
+navigation.navigate("/example", { info: { streamTarget: "my-custom-id" }})
+</script>
+{% endraw %}
+{% endcall %}

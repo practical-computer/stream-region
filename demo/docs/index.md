@@ -27,29 +27,13 @@ Similar to modern `form` elements, the `stream-region` can be an ancestor, or de
 
 Programmatic calls are also supported by setting a `streamTarget` in their `info`:
 
-```js {.example}
-navigation.navigate("/example", { info: { streamTarget: "my-custom-id" }})
-```
+{% renderFile "demo/docs/_includes/basic-programmatic-example.njk" %}
 
 ## A single event handler
 
 Event handlers on the `Navigation API` wait for `navigate` events sourced from these designated elements or programmatic calls, then make a `fetch` request for a streamed response. The response is appended to the `<stream-region>`:
 
-```js {.example}
-navigation.addEventListener("navigate", (event) => {
-	//...
-
-	event.intercept({
-		// ...
-		const response = await fetch(event.destination, {
-			headers: {"Accept": "application/vnd.stream-region.response+html"},
-			body: event.formData
-		})
-
-		response.textStream().pipeTo(streamTarget.streamAppendHTMLUnsafe());
-	})
-})
-```
+{% renderFile "demo/docs/_includes/navigation-api-sketch.njk" %}
 
 ## And that's...kind of it?
 
