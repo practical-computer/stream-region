@@ -1,0 +1,20 @@
+{% macro highlighter(language) %}
+<wa-code-highlighter language="{{language}}">{{ caller() }}</wa-code-highlighter>
+{% endmacro %}
+
+{% macro basic_streaming_response() %}
+{% call highlighter("html") %}
+{% raw %}
+<script type="text/plain">
+<template for="example-1">
+  <?start name="example-1">
+    <wa-card>
+      <header slot="header">This was streamed in from a server</header>
+      <!-- -->
+    </wa-card>
+  <?end>
+</template>
+</script>
+{% endraw %}
+{% endcall %}
+{% endmacro %}

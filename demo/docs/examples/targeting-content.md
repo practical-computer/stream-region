@@ -6,7 +6,7 @@ eleventyNavigation:
   parent: "Examples"
   order: 3
 ---
-{% markdown %}
+
 Rather than an API for targeting the destination for content, such as:
 - Append
 - Prepend
@@ -18,21 +18,13 @@ This is **all** done, declaratively, using the browser’s built in `<h2 for>` a
 Below are examples of common targeting rules
 
 ## Append
+{% renderFile "demo/docs/_includes/append-example.njk" %}
 
-{% endmarkdown %}
+## Prepend
+{% renderFile "demo/docs/_includes/prepend-example.njk" %}
 
-{% include "append-example.njk" %}
+## Set Contents
+{% renderFile "demo/docs/_includes/set-contents-example.njk" %}
 
-
-<h2>Prepend</h2>
-
-{% include "prepend-example.njk" %}
-
-<h2>Set Contents</h2>
-
-{% include "set-contents-example.njk" %}
-
-
-<h2>Replace</h2>
-
-{% include "replace-example.njk" %}
+## Replace
+{% renderFile "demo/docs/_includes/replace-example.njk" %}

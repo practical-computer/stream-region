@@ -1,0 +1,20 @@
+{% import "code-examples.njk" as code_examples %}
+{% call code_examples.highlighter("js") %}
+{% raw %}
+<script type="text/plain">
+navigation.addEventListener("navigate", (event) => {
+	//...
+
+	event.intercept({
+		// ...
+		const response = await fetch(event.destination, {
+			headers: {"Accept": "application/vnd.stream-region.response+html"},
+			body: event.formData
+		})
+
+		response.textStream().pipeTo(streamTarget.streamAppendHTMLUnsafe());
+	})
+})
+</script>
+{% endraw %}
+{% endcall %}

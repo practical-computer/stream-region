@@ -1,77 +1,74 @@
-<wa-card class="code-example-with-demo">
-  <section class="wa-flank wa-align-items-start container">
-    <section class="wa-stack example-block">
-      {% include "example-section-header.njk" %}
-      <stream-region>
-        <section class="wa-stack">
-          <ul class="favorite-movies">
-          	<li>Wildwood</li>
-          	<li>Project Hail Mary</li>
-          	<?marker name="favorite-movies-append">
-          </ul>
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
 
-          <form action="/append-example" method="post" data-stream-region class="wa-stack wa-gap-s">
-            <label class="wa-stack wa-gap-0">
-              <p>Last movie you saw</p>
-              <input name="name">
-            </label>
-            <section>
-              <button type="submit">Add</button>
-            </section>
-          </form>
-        </section>
-      </stream-region>
-    </section>
+{% block example %}
+<stream-region>
+  <section class="wa-stack">
+    <ul class="favorite-movies">
+    	<li>Wildwood</li>
+    	<li>Project Hail Mary</li>
+    	<?marker name="favorite-movies-append">
+    </ul>
 
-    <section class="code-block wa-stack">
-      {% include "code-section-header.njk" %}
-
-      <wa-tab-group>
-        <wa-tab panel="browser">Browser</wa-tab>
-        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
-
-        <wa-tab-panel name="browser" active>
-  {% markdown %}
-  ```html {.example}
-  <section>
-    <stream-region>
-      <section class="wa-stack">
-        <ul class="favorite-movies">
-        	<li>Wildwood</li>
-        	<li>Project Hail Mary</li>
-        	<?marker name="favorite-movies-append">
-        </ul>
-
-        <form action="/append-example" method="post" data-stream-region class="wa-stack wa-gap-s">
-          <label class="wa-stack wa-gap-0">
-            <p>Last movie you saw</p>
-            <input name="name">
-          </label>
-          <section>
-            <button type="submit">Add</button>
-          </section>
-        </form>
+    <form action="/append-example" method="post" data-stream-region class="wa-stack wa-gap-s">
+      <label class="wa-stack wa-gap-0">
+        <p>Last movie you saw</p>
+        <input name="name">
+      </label>
+      <section>
+        <button type="submit">Add</button>
       </section>
-    </stream-region>
+    </form>
   </section>
-  ```
-  {% endmarkdown %}
-        </wa-tab-panel>
+</stream-region>
+{% endblock %}
 
-        <wa-tab-panel name="streamed-response">
-  {% markdown %}
-  ```html {.example}
-  <template for="favorite-movies-append">
-    <li>
-      <p>Streamed in from a server at <code>{{timestamp}}</code>.</p>
-    </li>
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-    <?marker name="favorite-movies-append">
-  </template>
-  ```
-  {% endmarkdown %}
-        </wa-tab-panel>
-      </wa-tab-group>
+  <wa-tab-panel name="browser" active>
+  {% call code_examples.highlighter("html") %}
+  {% raw %}
+  <script type="text/plain">
+  <stream-region>
+    <section class="wa-stack">
+      <ul class="favorite-movies">
+       	<li>Wildwood</li>
+       	<li>Project Hail Mary</li>
+       	<?marker name="favorite-movies-append">
+      </ul>
+
+      <form action="/append-example" method="post" data-stream-region class="wa-stack wa-gap-s">
+        <label class="wa-stack wa-gap-0">
+          <p>Last movie you saw</p>
+          <input name="name">
+        </label>
+        <section>
+          <button type="submit">Add</button>
+        </section>
+      </form>
     </section>
-  </section>
-</wa-card>
+  </stream-region>
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+  {% call code_examples.highlighter("html") %}
+  {% raw %}
+  <script type="text/plain">
+    <template for="favorite-movies-append">
+      <li>
+        <p>Streamed in from a server at <code>{{timestamp}}</code>.</p>
+      </li>
+      <?marker name="favorite-movies-append">
+    </template>
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}

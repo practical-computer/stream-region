@@ -1,44 +1,42 @@
-<wa-card class="code-example-with-demo">
-  <section class="wa-flank wa-align-items-start container">
-    <section class="wa-stack example-block">
-      {% include "example-section-header.njk" %}
-      <section class="wa-stack">
-        <stream-region id="my-custom-id">
-          <?marker name="example-1">
-        </stream-region>
-        <section class="wa-stack">
-          <p><button id="programmatic-button" type="button">Button that triggers a programmatic navigation</button></p>
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
 
-          <script>
-            document.getElementById(`programmatic-button`).addEventListener(`click`, () => {
-              navigation.navigate("/example-1?programmatic=true", { info: { streamTarget: "my-custom-id" }})
-            })
-          </script>
-        </section>
-      </section>
-    </section>
+{% block example %}
+<section class="wa-stack">
+  <stream-region id="my-custom-id">
+    <?marker name="example-1">
+  </stream-region>
+  <section class="wa-stack">
+    <p><button id="programmatic-button" type="button">Button that triggers a programmatic navigation</button></p>
 
-    <section class="code-block wa-stack">
-      {% include "code-section-header.njk" %}
-
-      <wa-tab-group>
-        <wa-tab panel="browser">Browser</wa-tab>
-        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
-
-        <wa-tab-panel name="browser" active>
-{% markdown %}
-```js {.example}
-navigation.navigate("/example", {
-  info: { streamTarget: "my-custom-id" }
-})
-```
-{% endmarkdown %}
-        </wa-tab-panel>
-
-        <wa-tab-panel name="streamed-response">
-          {% include "basic-streaming-response.njk" %}
-        </wa-tab-panel>
-      </wa-tab-group>
-    </section>
+    <script>
+      document.getElementById(`programmatic-button`).addEventListener(`click`, () => {
+        navigation.navigate("/example-1?programmatic=true", { info: { streamTarget: "my-custom-id" }})
+      })
+    </script>
   </section>
-</wa-card>
+</section>
+{% endblock %}
+
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+  <wa-tab-panel name="browser" active>
+  {% call code_examples.highlighter("js") %}
+  {% raw %}
+  <script type="text/plain">
+    navigation.navigate("/example", {
+      info: { streamTarget: "my-custom-id" }
+    })
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+    {{ code_examples.basic_streaming_response() }}
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}

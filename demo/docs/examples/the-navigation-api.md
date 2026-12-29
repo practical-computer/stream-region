@@ -7,34 +7,22 @@ eleventyNavigation:
   order: 4
 ---
 
-{% markdown %}
-
 Using the Navigation API means that all types of navigation requests go through the same processing flow
 
 ## `GET` forms
 
 Since the `Navigation API` is used, `GET` forms reuse the same logic and require no extra adjustments for streaming responses once their `data-stream-region` attribute is set
 
-{% endmarkdown %}
-
-{% include "get-form-example.njk" %}
-
-{% markdown %}
+{% renderFile "demo/docs/_includes/get-form-example.njk" %}
 
 ## Using with links
 
 Since the `Navigation API` is used, link elements reuse the same logic and require no extra adjustments for streaming responses once their `data-stream-region` attribute is set
 
-{% endmarkdown %}
-
-{% include "link-example.njk" %}
-
-{% markdown %}
+{% renderFile "demo/docs/_includes/link-example.njk" %}
 
 ## Programmatic triggering
 
 Since the `Navigation API` is used, programmatic calls to `navigation.navigate` reuse the same logic and require no extra adjustments for streaming responses once their `info.StreamTarget` option is set:
 
-{% endmarkdown %}
-
-{% include "programmatic-example.njk" %}
+{% renderFile "demo/docs/_includes/programmatic-example.njk" %}

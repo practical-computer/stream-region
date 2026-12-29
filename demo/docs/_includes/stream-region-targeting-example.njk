@@ -1,0 +1,17 @@
+{% import "code-examples.njk" as code_examples %}
+{% call code_examples.highlighter("html") %}
+{% raw %}
+<script type="text/plain">
+  <stream-region id="my-custom-id">
+  	<!-- Form that streams a response -->
+  	<form action="/example" data-stream-region>...</form>
+
+  	<!-- Regular form -->
+  	<form action="/example">...</form>
+  </stream-region>
+
+
+  <a href="/example" data-stream-region="my-custom-id">...</a>
+</script>
+{% endraw %}
+{% endcall %}
