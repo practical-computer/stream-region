@@ -12,7 +12,6 @@ eleventyNavigation:
   <a href="/mime-ty[e">See the MIME type documentation for more details</a>
 </wa-callout>
 
-{% markdown %}
 * Properly detect requests that `Accepts` the streamed responses MIME type
 * For a streamed response, set the `Content-Type` to the MIME Type
 
@@ -28,6 +27,5 @@ Since the `Navigation API` is used to craft a new request on existing elements t
 ## Make sure you setup error responses
 
 Since Streamed Responses simply append the content that the server provides, it is essential that the server has at least a *baseline* repsonse for common errors like 404s or 5xx errors.
-{% endmarkdown %}
 
-{% include "error-example.njk" %}
+{% renderFile "demo/docs/_includes/error-example.njk" %}
