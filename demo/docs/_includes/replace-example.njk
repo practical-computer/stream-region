@@ -1,29 +1,26 @@
-<wa-card class="code-example-with-demo">
-  <section class="wa-flank wa-align-items-start container">
-    <section class="wa-stack example-block">
-      {% include "example-section-header.njk" %}
-      <section>
-        <stream-region>
-          <?start name="note-1234-wrapper">
-            <section id="note-1234" class="note">
-              <p>Here is my note</p>
-              <a href="/replace-example?some=parameter" data-stream-region>Edit Note</a>
-            </section>
-          <?end>
-        </stream-region>
-      </section>
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
+
+{% block example %}
+<stream-region>
+  <?start name="note-1234-wrapper">
+    <section id="note-1234" class="note">
+      <p>Here is my note</p>
+      <a href="/replace-example?some=parameter" data-stream-region>Edit Note</a>
     </section>
+  <?end>
+</stream-region>
+{% endblock %}
 
-    <section class="code-block wa-stack">
-      {% include "code-section-header.njk" %}
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
-      <wa-tab-group>
-        <wa-tab panel="browser">Browser</wa-tab>
-        <wa-tab panel="streamed-response">Streamed Response</wa-tab>
-
-        <wa-tab-panel name="browser" active>
-    {% markdown %}
-    ```html {.example}
+  <wa-tab-panel name="browser" active>
+  {% call code_examples.highlighter("html") %}
+  {% raw %}
+  <script type="text/plain">
     <stream-region>
       <?start name="note-1234-wrapper">
         <section id="note-1234" class="note">
@@ -32,24 +29,24 @@
         </section>
       <?end>
     </stream-region>
-    ```
-    {% endmarkdown %}
-        </wa-tab-panel>
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
 
-        <wa-tab-panel name="streamed-response">
-    {% markdown %}
-    ```html{.example}
+  <wa-tab-panel name="streamed-response">
+  {% call code_examples.highlighter("html") %}
+  {% raw %}
+  <script type="text/plain">
     <template for="note-1234-wrapper">
       <wa-card>
         <header slot="header">This was streamed in from a server</header>
         <!-- -->
       </wa-card>
     </template>
-    ```
-    {% endmarkdown %}
-
-        </wa-tab-panel>
-      </wa-tab-group>
-    </section>
-  </section>
-</wa-card>
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}
