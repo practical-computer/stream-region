@@ -25,8 +25,3 @@ Using an attribute to explicitly designate a streamable navigation is important 
 By default, an element with a `stream-region` uses the closest ancestor `<stream-region>` element (similar to the relationship to `input` and `form`). Similar to [the `form` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/form), you can set the `stream-region` attribute to be the `id` of its target `<stream-region>`, which can be anywhere in the document
 
 {% renderFile "demo/docs/_includes/explicit-target-example.njk" %}
-
-
-## Wrapping the entire page is often enough
-
-Often, you can get away with wrapping your entire page in a single `stream-region`, since the `<?marker` elements control the actual placement.

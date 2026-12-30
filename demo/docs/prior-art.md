@@ -1,6 +1,6 @@
 ---
 layout: docs
-title: "Prior Art and References"
+title: "Prior Art"
 eleventyNavigation:
   key: "Prior Art"
   order: 6

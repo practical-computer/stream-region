@@ -3,7 +3,7 @@ layout: docs
 title: "It's all the Navigation API"
 eleventyNavigation:
   key: "The Navigation API"
-  parent: "Examples"
+  parent: "Prerequisites"
   order: 4
 ---
 
