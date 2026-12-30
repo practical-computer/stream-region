@@ -3,8 +3,8 @@ layout: docs
 title: "Debugging streamed responses"
 eleventyNavigation:
   key: "Debugging"
-  parent: "Examples"
-  order: 6
+  parent: "Client Setup"
+  order: 3
 ---
 
 ## You can copy/paste your responses directly onto a page
