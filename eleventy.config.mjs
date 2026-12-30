@@ -37,4 +37,5 @@ export const config = {
     input: "demo/docs"
   },
   markdownTemplateEngine: "njk",
+  htmlTemplateEngine: "njk",
 };
