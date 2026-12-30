@@ -10,11 +10,9 @@ All requests that want to accept a streamed response should use the following MI
 
 {% import "code-examples.njk" as code_examples %}
 {% call code_examples.highlighter("plain") %}
-{% raw %}
 <script type="text/plain">
-application/vnd.stream-region.response+html
+{{ packageInfo.MIMEType }}
 </script>
-{% endraw %}
 {% endcall %}
 
 
@@ -22,22 +20,18 @@ application/vnd.stream-region.response+html
 **Requests** should set it as the value for the `Accepts`  header:
 
 {% call code_examples.highlighter("plain") %}
-{% raw %}
 <script type="text/plain">
-Accepts: application/vnd.stream-region.response+html
+Accepts: {{ packageInfo.MIMEType }}
 </script>
-{% endraw %}
 {% endcall %}
 
 
 **Responses** should set it as the value for the `Content-Type` header:
 
 {% call code_examples.highlighter("plain") %}
-{% raw %}
 <script type="text/plain">
-Content-Type: application/vnd.stream-region.response+html
+Content-Type: {{ packageInfo.MIMEType }}
 </script>
-{% endraw %}
 {% endcall %}
 
 It is recommended to **not** include any fallback options for either of these headers. This is to help avoid injecting full documents due to misconfiguration.
