@@ -33,3 +33,7 @@ wa-card.code-example-with-demo {
     min-inline-size: 30ch;
   }
 }
+
+blockquote {
+  font-size: var(--wa-font-size-m);
+}
