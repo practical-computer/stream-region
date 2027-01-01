@@ -5,6 +5,21 @@ eleventyNavigation:
   order: 1
 ---
 
+<h1>Streaming HTML? Natively? In <em>my</em> browser?</h1>
+<p>It's true! With a few upcoming (and polyfilled!) APIs, the browser can stream in  in 2026, a collection of APIs hit Baseline, letting the browser stream in HTML and apply it without any additional processing.</p>
+<p>No more:</p>
+<ul>
+  <li>Virtual DOM or Morphing</li>
+  <li>Debugging the <code>History</code> API</li>
+  <li>Writing boilerplate code just for a decent a <code>fetch</code>/parsing/update pattern</li>
+  <li>Mitigating your Javascript framework's networking stack</li>
+  <li>Mindless refreshing &amp; re-submitting a form just to polish how the page updates.</li>
+  <li>Jumping through hoops to progressively enhance your HTML</li>
+</ul>
+
+
+{% renderFile "demo/docs/_includes/index/intro-explainer.njk" %}
+
 <wa-callout variant="danger">
 
   TKTK
@@ -12,7 +27,7 @@ eleventyNavigation:
   Do a 3-step interactive tutorial
 
   Streamed responses are a **standards-based** approach to dynamically insert content into a page with as little Javascript, client/server communication, or custom architecting as possible.
-  
+
   It uses the upcoming (but polyfilled) out-of-order streaming APIs to replace invisible `<?marker` processing instructions with content that is defined later.
 
   <wa-callout>
