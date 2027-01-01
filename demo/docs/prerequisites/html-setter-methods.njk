@@ -1,0 +1,49 @@
+---
+layout: docs
+title: "Making Fetch Happen with HTML setter methods"
+eleventyNavigation:
+  key: "<code>fetch</code> and HTML setter methods"
+  parent: "Prerequisites"
+  order: 2
+---
+
+<section class="wa-grid wa-align-items-start">
+  <baseline-status featureId="html-setters"></baseline-status>
+  <wa-callout>
+    <wa-icon name="bandage" family="duotone" variant="solid" slot="icon"></wa-icon>
+    <a href="https://github.com/GoogleChromeLabs/html-setters-polyfill">Polyfill available!</a>
+  </wa-callout>
+</section>
+
+
+<p>The <a href="https://developer.chrome.com/docs/web-platform/declarative-partial-updates#renewed_html_insertion_and_streaming_methods">Chrome Developer Docs for Declarative Partial Updates</a> provides some important context &amp; reasoning for why the Chrome team is proposing new methods for streaming in HTML, but for the purposes of understanding how <code>@practical-computer/stream-region</code> works, you only need to know about one method: <code>streamHTMLUnsafe</code></p>
+<p>This method is used along with <a href="https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Concepts#pipe_chains">pipe chains</a> to take in the <code>response</code> of a <code>fetch</code> request and stream it into a target element:</p>
+
+<wa-code-highlighter language="js">
+  <script type="text/plain">
+    const contentElement = document.querySelector('#content-to-update');
+    const response = await fetch('/api/content.html');
+
+    response.textStream().pipeTo(contentElement.streamHTMLUnsafe());
+  </script>
+</wa-code-highlighter>
+
+<p>This specific method was chosen because of this <a href="https://developer.chrome.com/docs/web-platform/declarative-partial-updates#template-for-restrictions">subtlety of the feature</a>:</p>
+
+<blockquote>
+  <p>Note that when inserting <code>&lt;template for&gt;</code> dynamically with a method such as <code>setHTML</code> or the <code>innerHTML</code> property, the &quot;parent&quot; of the template when it is parsed is an intermediate document fragment. That means that inserting HTML with these methods cannot modify existing DOM, and the patching happens &quot;in place&quot; inside the fragment. However, when streaming using methods like <code>streamHTMLUnsafe</code> (covered shortly), there's no intermediate fragment, so the templates can replace existing content.</p>
+</blockquote>
+
+<p>And the <code>unsafe</code> prefix is a warning label:</p>
+
+<blockquote>
+  <p>The &quot;unsafe&quot; wording in the method is to remind developers of the potential risk and how they may want to sanitize or restrict scripts, not to say that these methods shouldn't be used. [<a href="https://developer.chrome.com/docs/web-platform/declarative-partial-updates#unsafe_methods">source</a>]</p>
+</blockquote>
+
+
+<section>
+  <a href="/prerequisites/the-navigation-api" class="wa-button wa-outlined">
+    <span>Read about the <code>Navigation API</code></span>
+    <wa-icon name="arrow-right" family="solid" variant="solid" slot="icon"></wa-icon>
+  </a>
+</section>

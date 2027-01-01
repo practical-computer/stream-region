@@ -7,27 +7,15 @@ eleventyNavigation:
 ---
 
 Before digging into the examples, it’s best to get a working understanding of how the following APIs work:
-- Declarative Partial Updates
-- The `Navigation` API
-
-## Recommended reading list (in order)
-
-1. https://developer.chrome.com/docs/web-platform/declarative-partial-updates
-2. [https://declarative-partial-updates.paulkinlan-ea.deno.net](https://declarative-partial-updates.paulkinlan-ea.deno.net/) ([source code](https://github.com/PaulKinlan/declarative-partial-updates-experiments))
-3. https://web.dev/blog/baseline-navigation-api
-4. https://developer.mozilla.org/en-US/docs/Web/API/NavigateEvent
+- [The `<?marker>` directive and Declarative Partial Updates](/prerequisites/browser-markers)
+- [The HTML setter methods that let you stream content to existing HTML, which can be used with `fetch` requests](/prerequisites/html-setter-methods)
+- [The `Navigation` API](/prerequisites/the-navigation-api)
 
 Once you have a handle on what these APIs do and how they’re used, the following examples act more as pattern references & proof-of-concepts.
 
-
-<wa-callout variant="danger">
-
-  TKTK
-
-  Do a very basic tutorial of:
-  1. The marker directive markup
-  2. Writing HTML to a page using the `Stream` APIs
-  3. A `fetch` example
-  4. A stub of the Navigation API
-
-</wa-callout>
+<section>
+  <a href="/prerequisites/browser-markers" class="wa-button wa-outlined">
+    <span>Read about the <code>&lt;?marker&gt;</code> directive</span>
+    <wa-icon name="arrow-right" family="solid" variant="solid" slot="icon"></wa-icon>
+  </a>
+</section>

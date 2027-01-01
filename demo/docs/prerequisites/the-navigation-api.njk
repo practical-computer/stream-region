@@ -4,9 +4,8 @@ title: "It's all the Navigation API"
 eleventyNavigation:
   key: "The Navigation API"
   parent: "Prerequisites"
-  order: 4
+  order: 3
 ---
-
 
 <section class="wa-grid wa-align-items-start">
   <baseline-status featureId="navigation"></baseline-status>
@@ -19,23 +18,44 @@ eleventyNavigation:
   </wa-callout>
 </section>
 
+<wa-callout variant="brand" appearance="accent">
+  <wa-icon name="book" family="duotone" variant="solid" slot="icon"></wa-icon>
+  <p>Rather than reading a poor re-hash of an excellent summary, you should read the <a href="https://web.dev/blog/baseline-navigation-api">Chrome Developer Blog announcing the <code>Navigation API</code></a> first</p>
+</wa-callout>
 
-Using the Navigation API means that all types of navigation requests go through the same processing flow
 
-## `GET` forms
+<p>Using the Navigation API means that all types of navigation requests go through the same processing flow. This means an event handler can listen for the <code>navigate</code> event and intercept before a page reload happens.</p>
 
-Since the `Navigation API` is used, `GET` forms reuse the same logic and require no extra adjustments for streaming responses once their `data-stream-region` attribute is set
+<p>The announcement blog post <a href="https://web.dev/blog/baseline-navigation-api#example_handling_a_form_submission">shows an example of handling a form submission</a>. This is the kind of messy, complex code that was normally part of a heavy client-side framework; but is now available across all browsers.</p>
 
-{% renderFile "demo/docs/_includes/get-form-example.njk" %}
 
-## Using with links
+<wa-code-highlighter language="js">
+  <script type="text/plain">
+    // 1. One central listener handles links AND forms
+    navigation.addEventListener('navigate', (event) => {
+      // Only handle form POST submissions in this block
+      if (event.formData && event.canIntercept) {
+        event.intercept({
+          async handler() {
+            const data = event.formData;
+            console.log(`Submitting form data...`);
 
-Since the `Navigation API` is used, link elements reuse the same logic and require no extra adjustments for streaming responses once their `data-stream-region` attribute is set
+            const username = data.get('username');
 
-{% renderFile "demo/docs/_includes/link-example.njk" %}
+            // Perform your async API call
+            postFormData(data);
 
-## Programmatic triggering
+            // Update UI without a page refresh
+            renderSuccessMessage(username);
+          }
+        });
+      }
+    });
 
-Since the `Navigation API` is used, programmatic calls to `navigation.navigate` reuse the same logic and require no extra adjustments for streaming responses once their `info.StreamTarget` option is set:
-
-{% renderFile "demo/docs/_includes/programmatic-example.njk" %}
+    // 2. Standard HTML form (No JS 'onsubmit' needed!)
+    // <form action="/login" method="POST">
+    //   <input name="username" type="text" required />
+    //   <button type="submit">Login</button>
+    // </form>
+  </script>
+</wa-code-highlighter>
