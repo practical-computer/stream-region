@@ -1,0 +1,27 @@
+---
+layout: docs
+title: "MIME Type"
+eleventyNavigation:
+  key: "MIME Type"
+  parent: "Server setup"
+  order: 1
+---
+
+{% include "mime-type.njk" %}
+
+<wa-callout>
+  Running a Node server and want to have a stable reference to the <a href="/client/mime-type">MIME type?</a>
+
+  <wa-code-highlighter language="js">
+    <script type="text/plain">
+      import { MIMEType } from "@practical-computer/stream-region"
+    </script>
+  </wa-code-highlighter>
+</wa-callout>
+
+<p>Your server should:</p>
+
+<ul>
+  <li>Properly detect requests that <code>Accepts</code> the streamed responses MIME type</li>
+  <li>For a streamed response, set the <code>Content-Type</code> to the MIME Type</li>
+</ul>

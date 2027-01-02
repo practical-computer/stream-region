@@ -1,0 +1,47 @@
+{% extends "code-example-with-demo.njk" %}
+
+{% block example %}
+<stream-region>
+  <?start name="note-1234-wrapper">
+    <section id="note-1234" class="note">
+      <p>Here is my note</p>
+      <a href="/replace-example?some=parameter" data-stream-region>Edit Note</a>
+    </section>
+  <?end>
+</stream-region>
+{% endblock %}
+
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+  <wa-tab-panel name="browser" active>
+    <wa-code-highlighter language="html">
+      <script type="text/plain">
+        <stream-region>
+          <?start name="note-1234-wrapper">
+            <section id="note-1234" class="note">
+              <p>Here is my note</p>
+              <a href="/replace-example?some=parameter" data-stream-region>Edit Note</a>
+            </section>
+          <?end>
+        </stream-region>
+      </script>
+    </wa-code-highlighter>
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+    <wa-code-highlighter language="html">
+      <script type="text/plain">
+        <template for="note-1234-wrapper">
+          <wa-card>
+            <header slot="header">This was streamed in from a server</header>
+            <!-- -->
+          </wa-card>
+        </template>
+      </script>
+    </wa-code-highlighter>
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}

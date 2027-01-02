@@ -9,7 +9,8 @@ async function buildJS() {
   const bundle = await rolldown({
     input: {
       "app": "demo/docs/scripts/app.js",
-      "polyfills": "demo/docs/scripts/polyfills.js"
+      "polyfills": "demo/docs/scripts/polyfills.js",
+      "light-dark-mode": "demo/docs/scripts/light-dark-mode.js"
     },
   })
 
@@ -36,4 +37,5 @@ export const config = {
     input: "demo/docs"
   },
   markdownTemplateEngine: "njk",
+  htmlTemplateEngine: "njk",
 };

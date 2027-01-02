@@ -1,0 +1,166 @@
+<wa-card>
+  <section slot="header">
+    <wa-stepper class="stepper-container" clickable>
+      <wa-step name="out-of-order-html">Out-of-order streaming</wa-step>
+      <wa-step name="stream-from-a-fetch">Streaming HTML directly from a <code>fetch</code> request</wa-step>
+      <wa-step name="the-navigation-api">Keeping things DRY with the <code>Navigation</code> API</wa-step>
+    </wa-stepper>
+  </section>
+
+  <section data-step="out-of-order-html">
+    <p>The browser can now apply changes out of order</p>
+
+    <section class="wa-grid">
+      <wa-card>
+        <header slot="header">Transforming this…</header>
+
+        <section>
+          <div>
+            Title: <?marker name="title">
+          </div>
+
+          <div>
+            <?start name="summary">
+              <em>Loading…</em>
+            <?end>
+          </div>
+        </section>
+
+        <section slot="footer" class="wa-stack">
+          <wa-code-highlighter language="html">
+            <script type="text/plain">
+              <section>
+                <div>
+                  Title: <?marker name="title">
+                </div>
+
+                <div>
+                  <?start name="summary">
+                    <em>Loading…</em>
+                  <?end>
+                </div>
+              </section>
+            </script>
+          </wa-code-highlighter>
+          <wa-callout>
+            <ul class="wa-list-plain">
+              <li><code>&lt;?marker&gt;</code> provides an invisible seam that content can be inserted into</li>
+              <li><code>&lt;?start&gt;...&lt;?end&gt;</code> lets you provide default content, a loading skeleton, or a seam for future replacement.</li>
+            </ul>
+          </wa-callout>
+        </section>
+      </wa-card>
+
+      <wa-card>
+        <header slot="header">To this…</header>
+        <section>
+          <div>
+            Title: <?marker name="title">
+          </div>
+
+          <div>
+            <?start name="summary">
+              <em>Loading…</em>
+            <?end>
+          </div>
+
+          <template for="title">
+            Here is some <em>HTML content</em>!
+          </template>
+
+          <template for="summary">
+            <strong>This replaces </strong> the loading message
+          </template>
+        </section>
+
+        <section slot="footer">
+          <wa-code-highlighter language="html">
+            <script type="text/plain">
+              <section>
+                <div>
+                  Title: <?marker name="title">
+                </div>
+
+                <div>
+                  <?start name="summary">
+                    <em>Loading…</em>
+                  <?end>
+                </div>
+
+                <template for="title">
+                  Here is some <em>HTML content</em>!
+                </template>
+
+                <template for="summary">
+                  <strong>This replaces </strong> the loading message
+                </template>
+              </section>
+            </script>
+          </wa-code-highlighter>
+        </section>
+      </wa-card>
+    </section>
+  </section>
+
+  <section data-step="stream-from-a-fetch" hidden>
+    <p>Combined with new APIs to stream in and parse HTML, you can stream those <code>&lt;template for&gt;</code> elements directly from a <code>fetch</code> request (or anywhere, really!)</p>
+    <wa-card>
+      <section>
+        <wa-code-highlighter language="js">
+          <script type="text/plain">
+            const contentElement = document.querySelector('#content-to-update');
+            const response = await fetch('/api/content.html');
+
+            response.textStream().pipeTo(contentElement.streamHTMLUnsafe());
+          </script>
+        </wa-code-highlighter>
+      </section>
+
+      <section slot="footer">
+        <em>The response from</em> <code>/api/content.html</code>:
+
+        <wa-code-highlighter language="html">
+          <script type="text/plain">
+            <template for="placeholder">
+              Here is some <em>HTML content</em>!
+            </template>
+
+            <template for="summary">
+              <strong>This replaces</strong> the loading message
+            </template>
+          </script>
+        </wa-code-highlighter>
+      </section>
+    </wa-card>
+  </section>
+
+  <section data-step="the-navigation-api" hidden>
+    <p>Finally, the browser’s <code>Navigation</code> API provides a centralized path for page navigations.</p>
+    <p>This means an event handler can listen for the <code>navigate</code> event to trigger a <code>fetch</code> request for a streamed response.</p>
+    <p><code>@practical-computer/stream-region</code> creates one of those event handlers:</p>
+    <ol>
+      <li>Checking for navigation events sourced from links or forms with <code>data-stream</code> or programmatic calls</li>
+      <li>Then makes a <code>fetch</code> request &amp; appends the response to the designated <code>&lt;stream-region&gt;</code></li>
+    </ol>
+
+    <wa-code-highlighter language="js">
+      <script type="text/plain">
+        navigation.addEventListener("navigate", (event) => {
+        	if(!isStreamRequest(event)) { return }
+          // ...
+
+        	event.intercept({
+            const streamRegion = getstreamRegion(event)
+        		// ...
+        		const response = await fetch(event.destination, {
+        			headers: {"Accept": "application/vnd.stream-region.response+html"},
+        			body: event.formData
+        		})
+
+        		response.textStream().pipeTo(streamRegion.streamAppendHTMLUnsafe());
+        	})
+        })
+      </script>
+    </wa-code-highlighter>
+  </section>
+</wa-card>

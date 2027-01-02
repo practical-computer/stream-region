@@ -1,0 +1,39 @@
+---
+layout: docs
+eleventyNavigation:
+  key: "Start"
+  order: 1
+---
+
+<h1>Streaming HTML? Natively? In <em>my</em> browser?</h1>
+
+<p>It's true! With a few upcoming (and polyfilled!) APIs, the browser can stream in  in 2026, a collection of APIs hit Baseline, letting the browser stream in HTML and apply it without any additional processing.</p>
+
+<p>No more:</p>
+<ul>
+  <li>Virtual DOM or Morphing</li>
+  <li>Debugging the <code>History</code> API</li>
+  <li>Writing boilerplate code for a decent a <code>fetch</code>/parsing/update pattern</li>
+  <li>Mitigating your Javascript framework's networking stack</li>
+  <li>Mindless refreshing &amp; re-submitting a form to polish how the page updates.</li>
+  <li>Jumping through hoops to progressively enhance your HTML</li>
+</ul>
+
+{% renderFile "demo/docs/_includes/index/intro-explainer.njk" %}
+
+<p>This approach dramatically simplifies your frontend <em>while also</em> giving you flexibility and zen:</p>
+<ul>
+  <li>You get to use the <strong>exact</strong> client-side libraries and tools you want</li>
+  <li>You aren’t chained to a library’s idea of how networking should work</li>
+  <li>You're just writing HTML, which can be debugged by <em>pasting it directly onto the document you're working on</em></li>
+  <li>Progressive enhancement and reusing your HTML are baked in, since it's all HTML</li>
+  <li>AJAX, <code>fetch</code>, <code>form</code>, link navigations are all supported since they all funnel through the <code>Navigation API</code></li>
+</ul>
+
+<h2>Excited to learn more?</h2>
+
+<ul>
+  <li><a href="/prerequisites">Understand the prerequisites</a></li>
+  <li><a href="/examples">See some examples</a></li>
+  <li><a href="/motivation">Read the motivation</a></li>
+</ul>

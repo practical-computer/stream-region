@@ -1,7 +1,7 @@
 export const tagName = `stream-region`
 
-class StreamTarget extends HTMLElement { }
+class streamRegion extends HTMLElement { }
 
 if (!window.customElements.get(tagName)) {
-  window.customElements.define(tagName, StreamTarget);
+  window.customElements.define(tagName, streamRegion);
 }

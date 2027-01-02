@@ -1,0 +1,42 @@
+{% import "code-examples.njk" as code_examples %}
+{% extends "code-example-with-demo.njk" %}
+
+{% block example %}
+<section class="wa-stack">
+  <stream-region id="my-custom-id">
+    <?marker name="example-1">
+  </stream-region>
+  <section class="wa-stack">
+    <p><button id="programmatic-button" type="button">Button that triggers a programmatic navigation</button></p>
+
+    <script>
+      document.getElementById(`programmatic-button`).addEventListener(`click`, () => {
+        navigation.navigate("/example-1?programmatic=true", { info: { streamRegion: "my-custom-id" }})
+      })
+    </script>
+  </section>
+</section>
+{% endblock %}
+
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+  <wa-tab-panel name="browser" active>
+  {% call code_examples.highlighter("js") %}
+  {% raw %}
+  <script type="text/plain">
+    navigation.navigate("/example", {
+      info: { streamRegion: "my-custom-id" }
+    })
+  </script>
+  {% endraw %}
+  {% endcall %}
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+    {{ code_examples.basic_streaming_response() }}
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}

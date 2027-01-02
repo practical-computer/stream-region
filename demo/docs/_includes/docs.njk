@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="wa-theme-shoelace wa-palette-bright" data-fa-kit-code="d17b40aa41">
   <head>
+    <script type="module" src="/light-dark-mode.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ title }}</title>
+    <title>
+      {% if title %}
+        Stream Region: {{ title }}
+      {% else %}
+        Stream Region
+      {% endif %}
+    </title>
     <!-- Theme + color palette -->
     <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/themes/shoelace.css">
     <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/7deecb5cd6054e5e/webawesome@3.16.0/styles/color/palettes/bright.css">
@@ -50,11 +57,12 @@
       <header slot="header" class="wa-stack">
         <section class="wa-flank:end">
           <section class="wa-cluster wa-align-items-end">
-            <h1 class="wa-heading-xl">Streamed Responses</h1>
+            <h1 class="wa-heading-xl">Stream Region</h1>
             <p class="wa-caption-s">An opt-in way to load HTML from the server</p>
           </section>
 
           <section class="wa-cluster">
+            <section><code>{{ packageInfo.version }}</code></section>
             <wa-tooltip for="color-scheme-button">Toggle Light/Dark</wa-tooltip>
             <wa-button id="color-scheme-button" appearance="plain" pill>
               <wa-icon name="moon-stars" label="Toggle color scheme" variant="regular" class="wa-font-size-l"></wa-icon>
@@ -71,7 +79,7 @@
       </nav>
       <main class="wa-stack">
         {% if title %}
-          <h1>{{title}}</h1>
+          <h1>{{title | safe}}</h1>
         {% endif %}
         {{ content | safe }}
       </main>

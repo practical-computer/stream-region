@@ -1,0 +1,36 @@
+---
+layout: docs
+title: "Motivation"
+eleventyNavigation:
+  key: "Motivation"
+  order: 6
+---
+
+<h3>Everything else can be solved by others, better</h3>
+<p>Other operations that these libraries support, such as attribute setting, browser navigation, etc. are not the responsibility of a networking primitive.</p>
+<p>This is also why streamed responses don’t support inline scripts: running inline scripts introduces security issues and makes maintenance much more difficult. You can get very far with just streaming <a href="/examples/custom-elements">Custom Elements</a>.</p>
+<p>While slightly clunkier; it is less clunky than trying to remember how your networking stack handles this. Removing these operations from a networking library allows you the flexibility to choose exactly what your app needs.</p>
+<p>Plus, you can always write your own Custom Element or adapter that accepts inline scripts if you need to.</p>
+<h2>Keep it simple</h2>
+<p>Dynamically updating a page &amp; refreshing a page’s state should be as straightforward as possible &amp; easy to debug. It doesn’t get much simpler than:</p>
+<blockquote>
+  <p>Keep appending to a target, let the browser take it from here</p>
+</blockquote>
+<p>Plus, you can always write your own Custom Elements for <code>streamed-response</code> if you disagree.</p>
+<h2>It's all via the <code>Navigation</code> API + Custom Elements</h2>
+<p>Rather than adding event handlers across the app, we can now use the <code>Navigation</code> API to consistently handle streaming navigations. No matter what triggered the navigation, we can fetch a streamed response when:</p>
+<ul>
+  <li>There is a <code>sourceElement</code> with a <code>data-stream-region</code>.
+    <ul>
+      <li>If there is no value, the <code>sourceElement</code> must have an ancestor <code>&lt;stream-region&gt;</code></li>
+      <li>If there is a value for the <code>data-stream-region</code>, it must point to a <code>&lt;stream-region&gt;</code> element by its <code>id</code></li>
+      <li><em>If its a programmatic request, <code>info.streamRegion</code> is checked instead.</em></li>
+    </ul>
+  </li>
+  <li>The navigation <code>canIntercept</code></li>
+  <li>The <code>navigationType</code> is <code>push</code>, since you can only move forward in a stream.</li>
+  <li>The navigation is not a <code>downloadRequest</code> or <code>hashChange</code></li>
+</ul>
+<h3>It's a standard <code>fetch</code> with an <code>Accepts</code> header</h3>
+<p>The request is done as a native <code>fetch</code> request, setting the <code>Accepts</code> header to the custom MIME type, <code>application/vnd.stream-region.response+html</code>. It does not include fallback <code>Accept</code> options for regular HTML requests to help avoid injecting full documents due to misconfiguration.</p>
+<p>If the navigation has <code>formData</code>, the <code>fetch</code> uses the <code>POST</code> method. Otherwise, it's a <code>GET</code> request.</p>

@@ -1,0 +1,14 @@
+---
+layout: docs
+title: "Error Responses"
+eleventyNavigation:
+  key: "Error Responses"
+  parent: "Server setup"
+  order: 4
+---
+
+<h2>Make sure you setup error responses</h2>
+
+<p>Since Streamed Responses simply append the content that the server provides, it is essential that the server has at least a <em>baseline</em> repsonse for common errors like <code>404s</code> or <code>5xx</code> errors.</p>
+
+{% renderFile "demo/docs/_includes/server-example/error.njk" %}

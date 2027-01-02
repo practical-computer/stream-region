@@ -1,0 +1,47 @@
+---
+layout: docs
+title: "The <code>&lt;?marker&gt;</code> directive"
+eleventyNavigation:
+  key: "The <code>&lt;?marker&gt;</code> directive"
+  parent: "Prerequisites"
+  order: 1
+---
+
+<section class="wa-grid wa-align-items-start">
+  <baseline-status featureId="template-for"></baseline-status>
+  <wa-callout>
+    <wa-icon name="bandage" family="duotone" variant="solid" slot="icon"></wa-icon>
+    <a href="https://github.com/GoogleChromeLabs/template-for-polyfill/">Polyfill available!</a>
+  </wa-callout>
+</section>
+
+<wa-callout variant="brand" appearance="accent">
+  <wa-icon name="book" family="duotone" variant="solid" slot="icon"></wa-icon>
+  <p>Rather than reading a poor re-hash of an excellent summary, you should read the <a href="https://developer.chrome.com/docs/web-platform/declarative-partial-updates#out-of-order_streaming">Chrome Developer Docs for Out of Order Streaming</a> first</p>
+</wa-callout>
+
+<p>The key thing is that you can now write <strong>processing instructions</strong> to designate parts of the page that may be replaced by either:</p>
+<ul>
+  <li>The rest of the response (if you’re using an HTTP server that supports streamed responses)</li>
+  <li>Future updates to the DOM</li>
+</ul>
+
+<p>There are two kinds of processing instructions:</p>
+
+<ul>
+  <li><code>&lt;?marker&gt;</code> provides an invisible seam that content can be inserted into</li>
+  <li><code>&lt;?start&gt;...&lt;?end&gt;</code> lets you provide default content, a loading skeleton, or a seam for future replacement.</li>
+</ul>
+
+<p>In addition, <a href="https://developer.chrome.com/docs/web-platform/declarative-partial-updates#template-for-restrictions">this restriction</a> is an important caveat:</p>
+<blockquote>
+  <p><code>&lt;template for&gt;</code> can only update processing instructions within the same parent element for security reasons. Adding <code>&lt;template for&gt;</code> directly to the <code>&lt;body&gt;</code> element gives it access to the whole document (including the <code>&lt;head&gt;</code>).</p>
+</blockquote>
+<p>It’s (one of) the reasons why <code>@practical-computer/stream-region</code> uses the <code>&lt;stream-region&gt;</code> element: it provides a clear destination for where content gets streamed while also reducing the blast radius of <code>&lt;template for&gt;</code> elements.</p>
+
+<section>
+  <a href="/prerequisites/html-setter-methods" class="wa-button wa-outlined">
+    <span>Read about the HTML setter methods</span>
+    <wa-icon name="arrow-right" family="solid" variant="solid" slot="icon"></wa-icon>
+  </a>
+</section>

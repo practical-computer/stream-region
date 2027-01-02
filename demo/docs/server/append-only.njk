@@ -1,0 +1,13 @@
+---
+layout: docs
+title: "Append-only"
+eleventyNavigation:
+  key: "Append-only"
+  parent: "Server setup"
+  order: 2
+---
+
+<h2>Streamed responses always append</h2>
+<p>With the <code>&lt;?marker&gt;</code> processing instructions, you can do <em>whatever</em> you need to. Prepend/append/replace/set content; it’s all possible with standard HTML, <a href="/examples/targeting-content">as shown in the examples</a>. All you need to do is stream that content into the document and the browser takes care of the rest.</p>
+<h2>The server just sends content to the client</h2>
+<p>Rather than juggling selectors between the client &amp; server, the client is the only thing that needs to know how to handle the streams.</p>
