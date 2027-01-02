@@ -30,6 +30,10 @@
     "type": "git",
     "url": "https://github.com/practical-computer/stream-region"
   },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "optionalDependencies": {
     "html-setters-polyfill": "^0.1.1",
     "template-for-polyfill": "^0.1.1"
