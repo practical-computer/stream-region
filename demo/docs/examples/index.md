@@ -9,7 +9,7 @@ eleventyNavigation:
 The following examples act more as pattern references & proof-of-concepts than comprehensive code samples:
 
 <ol>
-{%- for entry in collections.all | eleventyNavigation("Examples") %}
+{%- for entry in collections.all | eleventyNavigation(eleventyNavigation.key) %}
   <li>
     <a href="{{ entry.url }}">{{ entry.title }}</a>
   </li>
