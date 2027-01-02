@@ -1,27 +1,29 @@
 All requests that want to accept a streamed response should use the following MIME Type:
 
-{% import "code-examples.njk" as code_examples %}
-{% call code_examples.highlighter("plain") %}
-<script type="text/plain">
-{{ packageInfo.MIMEType }}
-</script>
-{% endcall %}
+<wa-code-highlighter language="plain">
+  <script type="text/plain">
+  {{ packageInfo.MIMEType }}
+  </script>
+</wa-code-highlighter>
 
-**Requests** should set it as the value for the `Accepts`  header:
+<p><strong>Requests</strong> should set it as the value for the <code>Accepts</code>  header:</p>
 
-{% call code_examples.highlighter("plain") %}
-<script type="text/plain">
-Accepts: {{ packageInfo.MIMEType }}
-</script>
-{% endcall %}
+<wa-code-highlighter language="plain">
+  <script type="text/plain">
+    Accepts: {{ packageInfo.MIMEType }}
+  </script>
+</wa-code-highlighter>
+
+<p><strong>Responses</strong> should set it as the value for the <code>Content-Type</code> header:</p>
 
 
-**Responses** should set it as the value for the `Content-Type` header:
+<wa-code-highlighter language="plain">
+  <script type="text/plain">
+    Content-Type: {{ packageInfo.MIMEType }}
+  </script>
+</wa-code-highlighter>
 
-{% call code_examples.highlighter("plain") %}
-<script type="text/plain">
-Content-Type: {{ packageInfo.MIMEType }}
-</script>
-{% endcall %}
-
-It is recommended to **not** include any fallback options for either of these headers. This is to help avoid injecting full documents due to misconfiguration.
+<wa-callout variant="danger">
+  <wa-icon name="triangle-exclamation" slot="icon"></wa-icon>
+  <p>It is recommended to <strong>not</strong> include any fallback options for either of these headers. This is to help avoid injecting full documents due to misconfiguration.</p>
+</wa-callout>
