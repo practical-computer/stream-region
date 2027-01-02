@@ -32,5 +32,5 @@ eleventyNavigation:
   <li>The navigation is not a <code>downloadRequest</code> or <code>hashChange</code></li>
 </ul>
 <h3>It's a standard <code>fetch</code> with an <code>Accept</code> header</h3>
-<p>The request is done as a native <code>fetch</code> request, setting the <code>Accepts</code> header to the custom MIME type, <code>application/vnd.stream-region.response+html</code>. It does not include fallback <code>Accept</code> options for regular HTML requests to help avoid injecting full documents due to misconfiguration.</p>
+<p>The request is done as a native <code>fetch</code> request, setting the <code>Accept</code> header to the custom MIME type, <code>application/vnd.stream-region.response+html</code>. It does not include fallback <code>Accept</code> options for regular HTML requests to help avoid injecting full documents due to misconfiguration.</p>
 <p>If the navigation has <code>formData</code>, the <code>fetch</code> uses the <code>POST</code> method. Otherwise, it's a <code>GET</code> request.</p>
