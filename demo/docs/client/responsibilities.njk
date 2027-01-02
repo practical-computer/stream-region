@@ -1,0 +1,50 @@
+---
+layout: docs
+title: "Responsibilities"
+eleventyNavigation:
+  key: "Responsibilities"
+  parent: "Client setup"
+  order: 1
+---
+
+<p>After working with:</p>
+<ul>
+  <li><a href="https://github.com/rails/prototype-rails">RJS</a></li>
+  <li><a href="https://mrujs.netlify.app">UJS/Mrujs</a></li>
+  <li><a href="https://hotwired.dev">Turbo/Stimulus/Hotwire</a></li>
+  <li><a href="https://cableready.stimulusreflex.com">CableCar/CableReady</a></li>
+</ul>
+<p>And keeping tabs on:</p>
+<ul>
+  <li><a href="https://reactionview.dev">ReActionView</a></li>
+  <li><a href="https://htmx.org/essays/alternatives/">htmx and related hypermedia projects</a></li>
+  <li><a href="https://laravel.com/inertia">Inertia</a></li>
+  <li><em>and many others</em></li>
+</ul>
+<p><code>@practical-computer/stream-region</code> is designed with the tenet that what <em>actually</em> needs to be solved here is having a simple networking primitive.</p>
+<p>UJS (and the like) favor progressive enhancement, but are very top-down from the server. ReActionView, Hotwire, and Inertia add their own communication protocols and introduce morphing (which is a point of failure). <code>htmx</code> and other hypermedia projects try to expand the scope of the browser's navigation entrypoints past where the standard is.</p>
+<p>And all of these libraries bring along code that <em>they</em> need, but you might not.</p>
+
+
+<h2>Bring your own operations</h2>
+
+<p>Other operations that these libraries support, such as attribute setting, browser navigation, etc. can be handled by <a href="/examples/custom-elements">Custom Elements</a>. For example:</p>
+
+<wa-code-highlighter language="html">
+  <script type="text/plain">
+    <set-attribute selector="#confirm-delete" name="open" value="true" delay="20"></set-attribute>
+  </script>
+</wa-code-highlighter>
+
+
+<p>This is also why streamed responses don’t support inline scripts: running inline scripts introduces security issues and makes maintenance much more difficult. You can get very far with just streaming <a href="/examples/custom-elements">Custom Elements</a>.</p>
+
+<p>Supporting inline scripts for streamed responses increases the maintenance burden: You would have to setup a CSP (or adjust your existing one), manage nonce-based checks for the inline scripts, and worry about escaping on the inline scripts.</p>
+
+<h2>Freedom to write the exact code you need</h2>
+
+<ul>
+  <li>You get to use the <strong>exact</strong> client-side libraries and tools you want</li>
+  <li>You aren’t chained to a library’s idea of how networking should work</li>
+  <li>Progressive enhancement and reusing your HTML are baked in, since it's all HTML</li>
+</ul>

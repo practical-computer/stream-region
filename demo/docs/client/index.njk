@@ -1,0 +1,44 @@
+---
+layout: docs
+title: "Client setup"
+eleventyNavigation:
+  key: "Client setup"
+  order: 4
+---
+
+<p>To start using <code>@practical-computer/stream-region</code>:</p>
+
+<ol>
+  <li>Install the package <wa-code-highlighter language="shell">npm install @practical-computer/stream-region</wa-code-highlighter></li>
+  <li>
+    <p>Import the Custom Element and navigation handler</p>
+
+    <wa-code-highlighter language="js">
+      <script type="text/plain">
+        import "@practical-computer/stream-region/stream-region"
+        import "@practical-computer/stream-region/navigation-api-event-handler"
+      </script>
+    </wa-code-highlighter>
+  </li>
+</ol>
+
+
+<wa-callout>
+  Want to have a stable reference to the <a href="/client/mime-type">MIME type?</a>
+
+  <wa-code-highlighter language="js">
+    <script type="text/plain">
+      import { MIMEType } from "@practical-computer/stream-region"
+    </script>
+  </wa-code-highlighter>
+</wa-callout>
+
+<h2>Further reading</h2>
+
+<ul>
+{%- for entry in collections.all | eleventyNavigation(eleventyNavigation.key) %}
+  <li>
+    <a href="{{ entry.url }}">{{ entry.title }}</a>
+  </li>
+{%- endfor %}
+</ul>
