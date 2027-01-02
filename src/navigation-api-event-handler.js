@@ -48,8 +48,9 @@ async function fetchStreamedResponse(navigationEvent, streamRegion) {
   }
 
   navigationEvent.intercept({
-    scroll: "manual",
-    async precommitHandler(controller) {
+    focusReset: 'manual',
+    scroll: 'manual',
+    async handler() {
       try {
         const response = await fetch(navigationEvent.destination.url, {
           headers: { "Accept": MIMEType },
@@ -58,16 +59,16 @@ async function fetchStreamedResponse(navigationEvent, streamRegion) {
           signal: navigationEvent.signal
         })
 
-        await response.textStream().pipeTo(streamRegion.streamAppendHTMLUnsafe())
+        return await response.body.pipeThrough(new TextDecoderStream()).pipeTo(streamRegion.streamAppendHTMLUnsafe())
       } catch (error) {
         console.error(error);
         throw error;
       } finally {
         // we attempted a fetch, so we should have the controller "redirect back" to the current entry, as a replace event
-        controller.redirect(navigation.currentEntry.url, {
-          state: "streamed-response",
-          history: "replace"
-        })
+        // controller.redirect(navigation.currentEntry.url, {
+        //   state: "streamed-response",
+        //   history: "replace"
+        // })
       }
     },
 
