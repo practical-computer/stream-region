@@ -12,7 +12,7 @@ navigation.addEventListener("navigate", (event) => {
 			body: event.formData
 		})
 
-		response.textStream().pipeTo(streamTarget.streamAppendHTMLUnsafe());
+		response.textStream().pipeTo(streamRegion.streamAppendHTMLUnsafe());
 	})
 })
 </script>

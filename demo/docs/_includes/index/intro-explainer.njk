@@ -150,14 +150,14 @@
           // ...
 
         	event.intercept({
-            const streamTarget = getStreamTarget(event)
+            const streamRegion = getstreamRegion(event)
         		// ...
         		const response = await fetch(event.destination, {
         			headers: {"Accept": "application/vnd.stream-region.response+html"},
         			body: event.formData
         		})
 
-        		response.textStream().pipeTo(streamTarget.streamAppendHTMLUnsafe());
+        		response.textStream().pipeTo(streamRegion.streamAppendHTMLUnsafe());
         	})
         })
       </script>

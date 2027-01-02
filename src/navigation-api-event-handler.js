@@ -2,42 +2,42 @@ import { MIMEType } from "."
 import { tagName } from "./stream-region"
 
 
-function isStreamTargetElement(element) {
+function isstreamRegionElement(element) {
   return element?.tagName == tagName.toUpperCase()
 }
 
-function getStreamTargetFromID(id) {
+function getstreamRegionFromID(id) {
   const target = document.getElementById(id)
-  if (isStreamTargetElement(target)) {
+  if (isstreamRegionElement(target)) {
     return target
   } else {
     return null
   }
 }
 
-function getStreamTargetFromElement(element) {
+function getstreamRegionFromElement(element) {
   let target
 
-  if (element.dataset.streamTarget == undefined) {
+  if (element.dataset.streamRegion == undefined) {
     if (element.form) {
-      return getStreamTargetFromElement(element.form)
+      return getstreamRegionFromElement(element.form)
     }
     return null;
   }
 
   target = (
-    getStreamTargetFromID(element.dataset.streamTarget) ||
+    getstreamRegionFromID(element.dataset.streamRegion) ||
     element.closest(tagName)
   )
 
-  if (isStreamTargetElement(target)) {
+  if (isstreamRegionElement(target)) {
     return target
   } else {
     return null
   }
 }
 
-async function fetchStreamedResponse(navigationEvent, streamTarget) {
+async function fetchStreamedResponse(navigationEvent, streamRegion) {
   const formData = navigationEvent.formData
   let method
 
@@ -58,7 +58,7 @@ async function fetchStreamedResponse(navigationEvent, streamTarget) {
           signal: navigationEvent.signal
         })
 
-        await response.textStream().pipeTo(streamTarget.streamAppendHTMLUnsafe())
+        await response.textStream().pipeTo(streamRegion.streamAppendHTMLUnsafe())
       } catch (error) {
         console.error(error);
         throw error;
@@ -75,7 +75,7 @@ async function fetchStreamedResponse(navigationEvent, streamTarget) {
     //   const newHTML = `<p>This is a new paragraph</p>
     //                    <script src=script.js></script>`;
     //   console.debug(target)
-    //   streamTarget.setHTMLUnsafe(newHTML, {runScripts: true});
+    //   streamRegion.setHTMLUnsafe(newHTML, {runScripts: true});
     // }
   })
 }
@@ -89,14 +89,15 @@ const handler = async function (event) {
   let target
 
   if (sourceElement) {
-    target = getStreamTargetFromElement(sourceElement)
+    target = getstreamRegionFromElement(sourceElement)
     if(!target) { return }
   } else {
-    if (!event.info.streamTarget) { return }
-    target = getStreamTargetFromID(event.info.streamTarget)
+    if (!event.info.streamRegion) { return }
+    target = getstreamRegionFromID(event.info.streamRegion)
   }
 
   await fetchStreamedResponse(event, target)
 }
+
 
 navigation.addEventListener(`navigate`, handler)

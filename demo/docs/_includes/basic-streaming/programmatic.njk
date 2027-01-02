@@ -11,7 +11,7 @@
 
     <script>
       document.getElementById(`programmatic-button`).addEventListener(`click`, () => {
-        navigation.navigate("/example-1?programmatic=true", { info: { streamTarget: "my-custom-id" }})
+        navigation.navigate("/example-1?programmatic=true", { info: { streamRegion: "my-custom-id" }})
       })
     </script>
   </section>
@@ -28,7 +28,7 @@
   {% raw %}
   <script type="text/plain">
     navigation.navigate("/example", {
-      info: { streamTarget: "my-custom-id" }
+      info: { streamRegion: "my-custom-id" }
     })
   </script>
   {% endraw %}
