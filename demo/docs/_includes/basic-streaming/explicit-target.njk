@@ -50,51 +50,49 @@
   <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
   <wa-tab-panel name="browser" active>
-  {% call code_examples.highlighter("html") %}
-  {% raw %}
-  <script type="text/plain">
-  <section class="wa-grid">
-    <wa-card class="wa-stack">
-      <stream-region id="stream-to-target">
-        <section class="wa-stack">
-          <?marker name="update-target">
+    <wa-code-highlighter language="html">
+      <script type="text/plain">
+        <section class="wa-grid">
+          <wa-card class="wa-stack">
+            <stream-region id="stream-to-target">
+              <section class="wa-stack">
+                <?marker name="update-target">
+              </section>
+            </stream-region>
+
+            <form action="/explicit-target" method="post" data-stream-region="stream-to-target" class="wa-stack wa-gap-s">
+              <label class="wa-stack wa-gap-0">
+                <p>Enter your name</p>
+                <input name="name">
+              </label>
+              <section>
+                <button type="submit">Stream in a response</button>
+              </section>
+            </form>
+
+            <p><a href="/explicit-target?example=param" data-stream-region="other-stream">Load from a link</a></p>
+          </wa-card>
+
+          <wa-card class="wa-stack">
+            <!-- -->
+
+            <stream-region id="other-stream" class="wa-stack">
+              <?marker name="update-target">
+              <form action="/explicit-target" method="post" data-stream-region="stream-to-target" class="wa-stack wa-gap-s">
+                <!-- This form sets an explicit target -->
+                <label class="wa-stack wa-gap-0">
+                  <p>Enter your name</p>
+                  <input name="name">
+                </label>
+                <section>
+                  <button type="submit">Stream in a response</button>
+                </section>
+              </form>
+            </stream-region>
+          </wa-card>
         </section>
-      </stream-region>
-
-      <form action="/explicit-target" method="post" data-stream-region="stream-to-target" class="wa-stack wa-gap-s">
-        <label class="wa-stack wa-gap-0">
-          <p>Enter your name</p>
-          <input name="name">
-        </label>
-        <section>
-          <button type="submit">Stream in a response</button>
-        </section>
-      </form>
-
-      <p><a href="/explicit-target?example=param" data-stream-region="other-stream">Load from a link</a></p>
-    </wa-card>
-
-    <wa-card class="wa-stack">
-      <!-- -->
-
-      <stream-region id="other-stream" class="wa-stack">
-        <?marker name="update-target">
-        <form action="/explicit-target" method="post" data-stream-region="stream-to-target" class="wa-stack wa-gap-s">
-          <!-- -->
-          <label class="wa-stack wa-gap-0">
-            <p>Enter your name</p>
-            <input name="name">
-          </label>
-          <section>
-            <button type="submit">Stream in a response</button>
-          </section>
-        </form>
-      </stream-region>
-    </wa-card>
-  </section>
-  </script>
-  {% endraw %}
-  {% endcall %}
+      </script>
+    </wa-code-highlighter>
   </wa-tab-panel>
 
   <wa-tab-panel name="streamed-response">

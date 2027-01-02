@@ -1,0 +1,69 @@
+---
+layout: docs
+title: "The basics of streaming"
+eleventyNavigation:
+  key: "Basic Streaming"
+  parent: "Examples"
+  order: 2
+---
+
+<p>At their core, streaming responses always have this flow:</p>
+<ol>
+  <li>Intercept a navigation that can be streamed</li>
+  <li>Make a <code>fetch</code> request for that navigation, using a custom MIME type for the <code>Accepts</code> header</li>
+  <li>Write the streamed response to the designated <code>stream-region</code></li>
+</ol>
+
+<h2>Marking a navigation as streamable</h2>
+<p>When a <code>form</code> or link (<code>a</code>) have a <code>data-stream-region</code>, that element’s triggered navigation will (generally) be considered for streaming navigation (check <a href="/motivation#its-all-via-the-navigation-api-custom-elements">here for caveats</a>)</p>
+
+{% renderFile "demo/docs/_includes/basic-streaming/basic-streaming.njk" %}
+
+<p>Using an attribute to explicitly designate a streamable navigation is important because:</p>
+<ul>
+  <li>it is opt-in, so you can control when streaming is desired</li>
+  <li>It is easier to determine what requests a streamed response</li>
+</ul>
+
+<wa-divider></wa-divider>
+
+<h2>Explicit targeting</h2>
+
+<p>By default, an element with a <code>data-stream-region</code> uses the closest ancestor <code>&lt;stream-region&gt;</code> element (like the relationship to <code>input</code> and <code>form</code>).</p>
+
+<p>Similar to <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/form">the global <code>form</code> attribute</a>, you can also set the <code>data-stream-region</code> attribute to be the <code>id</code> of its target <code>&lt;stream-region&gt;</code>, which can be anywhere in the document</p>
+
+
+{% renderFile "demo/docs/_includes/basic-streaming/explicit-target.njk" %}
+
+<wa-divider></wa-divider>
+
+<h2><code>GET</code> forms</h2>
+
+<p>Since the <code>Navigation</code> API is used, <code>GET</code> forms reuse the same logic and require no extra adjustments for streaming responses once their <code>data-stream-region</code> attribute is set</p>
+
+
+{% renderFile "demo/docs/_includes/basic-streaming/get-form.njk" %}
+
+<wa-divider></wa-divider>
+
+<h2>Using with links</h2>
+
+<p>Since the <code>Navigation</code> API is used, link elements reuse the same logic and require no extra adjustments for streaming responses once their <code>data-stream-region</code> attribute is set</p>
+
+{% renderFile "demo/docs/_includes/basic-streaming/link.njk" %}
+
+<wa-divider></wa-divider>
+
+<h2>Programmatic triggering</h2>
+
+<p>Since the <code>Navigation</code> API is used, programmatic calls to <code>navigation.navigate</code> reuse the same logic and require no extra adjustments for streaming responses once their <code>info.StreamTarget</code> option is set:</p>
+
+{% renderFile "demo/docs/_includes/basic-streaming/programmatic.njk" %}
+
+<section>
+  <a href="/examples/targeting-content" class="wa-button wa-outlined">
+    <span>See examples of targeting content</span>
+    <wa-icon name="arrow-right" family="solid" variant="solid" slot="icon"></wa-icon>
+  </a>
+</section>

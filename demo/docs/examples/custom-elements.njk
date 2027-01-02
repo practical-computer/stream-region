@@ -1,0 +1,73 @@
+---
+layout: docs
+title: "Using Custom Elements instead of inline scripts"
+eleventyNavigation:
+  key: "Custom Elements"
+  parent: "Examples"
+  order: 5
+---
+
+<p>We recommend that you write or import Custom Elements that trigger these operations, which you can stream in your response to trigger them</p>
+
+<wa-code-highlighter language="html">
+  <script type="text/plain">
+    <set-attribute selector="#confirm-delete" name="open" value="true"></set-attribute>
+    <add-css-class selector=".favorite-movie" class="watched"></add-css-class>
+    <remove-attribute selector="currently-watching" name="watching"></remove-attribute>
+  </script>
+</wa-code-highlighter>
+
+<wa-callout>
+  <wa-icon name="code" slot="icon"></wa-icon>
+  <p>You can use as many (or as little) of these kinds of custom elements that you need, and you can debug their behavior by inserting the elements directly into your document.</p>
+</wa-callout>
+
+<h2>Theory: Setting an attribute after a delay</h2>
+
+<p>Setting an attribute after a delay is often required to help ensure animations happen. In this theoretical example <code>&lt;set-attribute&gt;</code> supports a <code>delay</code> attribute (in milliseconds)</p>
+
+<wa-code-highlighter language="html">
+  <script type="text/plain">
+    <set-attribute selector="#confirm-delete" name="open" value="true" delay="20"></set-attribute>
+  </script>
+</wa-code-highlighter>
+
+<h2>Theory: Practical Error Handling error mapping</h2>
+
+<p><a href="https://github.com/practical-computer/practical-error-handling-js">Practical Error Handling</a> maps errors to elements &amp; containers using an <a href="https://github.com/practical-computer/practical-error-handling-js#error-mapping-specification">error mapping specification</a>, which is a JSON array of errors:</p>
+
+<wa-code-highlighter language="json">
+  <script type="text/plain">
+    // An array, since this is the collection of errors for this pass of data entry
+    [
+      {
+        "container_id": "dom-id-without-#", // the ID of the error container you want to append this error message to
+        "element_to_invalidate_id": "dom-id-without-#", // the ID of the input that should be marked as invalid
+        "message": "The error message to render", // The plaintext message used for the error
+        "html_content": "<strong>Rich</strong> Markup", // an OPTIONAL HTML string that will be parsed using `DOMParser` and used as the message. If present, `message` is ignored
+        "type": "error-type-key", //The identifier for what type of error this is
+      },
+      // ...
+    ]
+  </script>
+</wa-code-highlighter>
+
+<p>A Custom Element can be written (and will be part of the library soon!) that takes in this JSON payload and calls the <code>applyErrorMappingToForm</code> method for the target <code>form</code></p>
+
+<wa-code-highlighter language="html">
+  <script type="text/plain">
+    <practical-error-mapping form="target-form-id">
+      // An array, since this is the collection of errors for this pass of data entry
+      [
+        {
+          "container_id": "dom-id-without-#", // the ID of the error container you want to append this error message to
+          "element_to_invalidate_id": "dom-id-without-#", // the ID of the input that should be marked as invalid
+          "message": "The error message to render", // The plaintext message used for the error
+          "html_content": "<strong>Rich</strong> Markup", // an OPTIONAL HTML string that will be parsed using `DOMParser` and used as the message. If present, `message` is ignored
+          "type": "error-type-key", //The identifier for what type of error this is
+        },
+        // ...
+      ]
+    </practical-error-mapping>
+  </script>
+</wa-code-highlighter>

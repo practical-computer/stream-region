@@ -1,0 +1,44 @@
+---
+layout: docs
+title: "Targeting content"
+eleventyNavigation:
+  key: "Targeting content"
+  parent: "Examples"
+  order: 3
+---
+
+<p>Rather than an API for targeting the destination for content, such as:</p>
+<ul>
+  <li>Append</li>
+  <li>Prepend</li>
+  <li>Set Contents</li>
+  <li>Replace</li>
+</ul>
+
+<p>This is <strong>all</strong> done, declaratively, using the browser’s built in <code>&lt;template for&gt;</code> and <code>&lt;?marker</code> processing instructions to handle content targeting.</p>
+
+<p>Below are examples of common targeting rules</p>
+
+<h2>Append</h2>
+
+{% renderFile "demo/docs/_includes/targeting-content/append.njk" %}
+
+<h2>Prepend</h2>
+
+{% renderFile "demo/docs/_includes/targeting-content/prepend.njk" %}
+
+<h2>Set Contents</h2>
+{% renderFile "demo/docs/_includes/targeting-content/set-contents.njk" %}
+
+<h2>Replace</h2>
+{% renderFile "demo/docs/_includes/targeting-content/replace.njk" %}
+
+<h2>Wrapping the entire page is often enough</h2>
+<p>Often, you can get away with wrapping your entire page in a single <code>stream-target</code>, since the <code>&lt;?marker&gt;</code> directives control the actual placement.</p>
+
+<section>
+  <a href="/examples/custom-elements" class="wa-button wa-outlined">
+    <span>See examples of using Custom Elements instead of inline scripts</span>
+    <wa-icon name="arrow-right" family="solid" variant="solid" slot="icon"></wa-icon>
+  </a>
+</section>

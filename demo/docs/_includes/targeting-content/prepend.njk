@@ -1,0 +1,69 @@
+{% extends "code-example-with-demo.njk" %}
+
+{% block example %}
+<stream-region>
+  <section class="wa-stack">
+    <ul class="favorite-movies">
+     	<?marker name="favorite-movies-prepend">
+     	<li>Wildwood</li>
+     	<li>Project Hail Mary</li>
+    </ul>
+
+    <form action="/prepend-example" method="post" data-stream-region class="wa-stack wa-gap-s">
+      <label class="wa-stack wa-gap-0">
+        <p>Last movie you saw</p>
+        <input name="name">
+      </label>
+      <section>
+        <button type="submit">Add</button>
+      </section>
+    </form>
+  </section>
+</stream-region>
+{% endblock %}
+
+{% block code %}
+<wa-tab-group>
+  <wa-tab panel="browser">Browser</wa-tab>
+  <wa-tab panel="streamed-response">Streamed Response</wa-tab>
+
+  <wa-tab-panel name="browser" active>
+    <wa-code-highlighter language="html">
+      <script type="text/plain">
+        <stream-region>
+          <section class="wa-stack">
+            <ul class="favorite-movies">
+             	<?marker name="favorite-movies-prepend">
+             	<li>Wildwood</li>
+             	<li>Project Hail Mary</li>
+            </ul>
+
+            <form action="/prepend-example" method="post" data-stream-region class="wa-stack wa-gap-s">
+              <label class="wa-stack wa-gap-0">
+                <p>Last movie you saw</p>
+                <input name="name">
+              </label>
+              <section>
+                <button type="submit">Add</button>
+              </section>
+            </form>
+          </section>
+        </stream-region>
+      </script>
+    </wa-code-highlighter>
+  </wa-tab-panel>
+
+  <wa-tab-panel name="streamed-response">
+    <wa-code-highlighter language="html">
+      <script type="text/plain">
+        <template for="favorite-movies-prepend">
+          <?marker name="favorite-movies-prepend">
+          <li>
+            <p>Streamed in from a server at <code>{{timestamp}}</code>.</p>
+          </li>
+        </template>
+      </script>
+    </wa-code-highlighter>
+  </wa-tab-panel>
+</wa-tab-group>
+{% endblock %}

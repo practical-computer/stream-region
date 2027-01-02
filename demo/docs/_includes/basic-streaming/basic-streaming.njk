@@ -45,37 +45,35 @@
   <wa-tab panel="streamed-response">Streamed Response</wa-tab>
 
   <wa-tab-panel name="browser" active>
-  {% call code_examples.highlighter("html") %}
-  {% raw %}
-  <script type="text/plain">
-  <stream-region>
-    <?marker name="example-1">
+    <wa-code-highlighter language="html">
+      <script type="text/plain">
+        <stream-region>
+          <?marker name="example-1">
 
-    <!-- Form that streams a response -->
-    <form action="/example-1" method="post" data-stream-region>
-      <label>Enter your name</label>
-      <input name="name">
-      <button type="submit">Stream in a response</button>
-    </form>
+          <!-- Form that streams a response -->
+          <form action="/example-1" method="post" data-stream-region>
+            <label>Enter your name</label>
+            <input name="name">
+            <button type="submit">Stream in a response</button>
+          </form>
 
-    <!-- Link that streams a response -->
-    <p><a href="/example-1?example=param">Load from a link</a></p>
+          <!-- Link that streams a response -->
+          <p><a href="/example-1?example=param" data-stream-region>Load from a link</a></p>
 
-    <hr>
+          <hr>
 
-    <!-- Regular form -->
-    <form action="/example-1" method="post">
-      <label>Fallback name</label>
-      <input name="name">
-      <button type="submit">Stream in a response</button>
-    </form>
+          <!-- Regular form -->
+          <form action="/example-1" method="post">
+            <label>Fallback name</label>
+            <input name="name">
+            <button type="submit">Stream in a response</button>
+          </form>
 
-    <!-- Regular link -->
-    <p><a href="/example-1?example=param">Regular link</a></p>
-  </stream-region>
-  </script>
-  {% endraw %}
-  {% endcall %}
+          <!-- Regular link -->
+          <p><a href="/example-1?example=param">Regular link</a></p>
+        </stream-region>
+      </script>
+    </wa-code-highlighter>
   </wa-tab-panel>
 
   <wa-tab-panel name="streamed-response">
