@@ -1,7 +1,7 @@
 {
   "name": "@practical-computer/stream-region",
   "version": "0.1.0",
-  "description": "Use Declarative Partial Updates and the Browser's Streaming APIs to stream HTML to a <stream-region>",
+  "description": "Effortless HTML streaming from your server",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
